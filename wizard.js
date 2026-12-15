@@ -273,12 +273,20 @@ function equipmentTextToIds(text) {
 // 'None...' always passes. Unknown text defaults to true (include by default).
 function hardPrerequisiteMet(text, step1, step2) {
   if (!text || /^\s*none\b/i.test(text)) return true;
-  const t = text.toLowerCase();
+  // Match only the requirement, not the exclusion clause that often follows it
+  // ("... Not applicable in exclusively arable landscapes"). Matching the whole text
+  // sent e.g. profile 28 (Grassland) to the arable rule because of its exclusion clause.
+  const t = text.toLowerCase().split('not applicable')[0];
   const lu = (step1.land_uses || []).map(l => l.toLowerCase()).join(' ');
   const efg = (step1.efg_codes || []).join(' ').toLowerCase();
   const geo = ((step1.country || '') + ' ' + (step1.admin_region || '')).toLowerCase();
+  // Field margins: Step 1 has no input that says whether margins exist, so keep the
+  // indicator eligible (same outcome as before), but say so explicitly here.
+  if (/uncropped strip|field margin|buffer strip/.test(t)) return true;
+  // Water body: irrigated land alone is not a water body (no fish or turtles in an
+  // irrigated field in an arid landscape), so 'irrigat' no longer satisfies this rule.
   if (/water body|pond|stream|river|wetland|ditch|paddy|aquatic/.test(t))
-    return /water|wetland|paddy|rice|irrigat|aquatic|riparian|f3\.3/.test(lu + ' ' + efg);
+    return /water|wetland|paddy|rice|aquatic|riparian|f3\.3/.test(lu + ' ' + efg);
   if (/arable crop|annual.*crop|biennial crop/.test(t))
     return /crop|arable|cereal|annual/.test(lu);
   if (/grassland|pasture|sward|meadow/.test(t))
@@ -310,7 +318,7 @@ function conditionalityMet(text, step1) {
   if (/dung beetle|livestock.*dung|vertebrate.*dung/.test(t))
     return (step1.livestock || []).length > 0 || /livestock|pasture|mixed.*livestock/.test(lu);
   if (/water body|breeding.*water|amphibian|no suitable breeding/.test(t))
-    return /water|wetland|paddy|rice|irrigat|aquatic/.test(lu + ' ' + efg);
+    return /water|wetland|paddy|rice|aquatic/.test(lu + ' ' + efg);
   if (/tropical.*subtropical|scarab|centipede/.test(t))
     return /t7\.4|t7\.5|t4|t5|f3/.test(efg)
       || /tropical|subtropical|sahel|africa|asia|vietnam/.test(geo);
