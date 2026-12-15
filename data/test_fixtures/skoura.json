@@ -9,8 +9,17 @@
     "admin_region": "Drâa-Tafilalet Region",
     "monitoring_programme_name": "IUCN LAHMP Pilot — Skoura M'Daz",
     "area_ha": 2400,
-    "ipcc_land_use_categories": [],
-    "soil_types": [],
+    "ipcc_land_use_categories": [
+      "Irrigated Cropland",
+      "Permanent Crops",
+      "Agroforestry",
+      "Grassland",
+      "Degraded Grassland"
+    ],
+    "soil_types": [
+      "Arid/Semi-arid Soils (Aridisols/Calcisols)",
+      "Lithosols/Shallow Soils"
+    ],
     "efg_codes": [
       "T7.2",
       "T7.3",
