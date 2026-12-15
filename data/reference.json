@@ -5210,5 +5210,128 @@
       "id": 7,
       "name": "Other livestock"
     }
-  ]
+  ],
+  "land_use_crosswalk": {
+    "_note": "Block 2 land-use label -> terms used in indicators.json (relevant_ipcc_land_use) and practices.json (applicability). null = no restriction. Proposed 2026-12-15, to be validated by the IUCN team.",
+    "map": {
+      "Annual cropland": {
+        "indicator_terms": [
+          "Cropland"
+        ],
+        "practice_terms": [
+          "Intensive Annual Cropland",
+          "Extensive Annual Cropland",
+          "Irrigated Cropland",
+          "Pure cropland systems",
+          "Degraded Cropland"
+        ]
+      },
+      "Perennial / tree crops": {
+        "indicator_terms": [
+          "Cropland",
+          "Forest Land (agroforestry — orchards)"
+        ],
+        "practice_terms": [
+          "Permanent Crops"
+        ]
+      },
+      "Permanent grassland / pasture / rangeland": {
+        "indicator_terms": [
+          "Grassland"
+        ],
+        "practice_terms": [
+          "Grassland",
+          "Pasture",
+          "Degraded Grassland",
+          "Degraded Intensive Grassland"
+        ]
+      },
+      "Mixed crop–livestock systems": {
+        "indicator_terms": [
+          "Cropland",
+          "Grassland"
+        ],
+        "practice_terms": [
+          "Mixed Farming Systems",
+          "Mixed systems",
+          "Extensive Annual Cropland",
+          "Pasture"
+        ]
+      },
+      "Agroforestry or silvopastoral systems": {
+        "indicator_terms": [
+          "Forest Land (agroforestry)",
+          "Forest Land (agroforestry — silvopastoral)",
+          "Forest Land (agroforestry — orchards)",
+          "Forest Land (managed / agroforestry)"
+        ],
+        "practice_terms": [
+          "Extensive Agroforestry",
+          "Intensive Agroforestry",
+          "Agroforestry",
+          "Existing Silvopastoral systems",
+          "Grassland Parkland systems",
+          "Grassland with some tree cover"
+        ]
+      },
+      "Plantation forestry": {
+        "indicator_terms": [
+          "Forest Land (managed)",
+          "Forest Land (managed / agroforestry)"
+        ],
+        "practice_terms": [
+          "Forest"
+        ]
+      },
+      "Rice paddies and other flooded cropland": {
+        "indicator_terms": [
+          "Cropland",
+          "Wetlands"
+        ],
+        "practice_terms": [
+          "Irrigated Cropland",
+          "Intensive Annual Cropland"
+        ]
+      },
+      "Aquaculture and fishponds": {
+        "indicator_terms": [
+          "Wetlands"
+        ],
+        "practice_terms": [
+          "Any land use type with a water feature present"
+        ]
+      },
+      "Natural or semi-natural forest, shrubland or woodland": {
+        "indicator_terms": [
+          "Forest Land (managed)"
+        ],
+        "practice_terms": [
+          "Forest",
+          "Shrubland"
+        ]
+      },
+      "Natural or semi-natural grassland, savanna or shrub-steppe": {
+        "indicator_terms": [
+          "Grassland"
+        ],
+        "practice_terms": [
+          "Grassland",
+          "Pasture",
+          "Shrubland"
+        ]
+      },
+      "Wetlands and natural waterbodies": {
+        "indicator_terms": [
+          "Wetlands"
+        ],
+        "practice_terms": [
+          "Any land use type with a water feature present"
+        ]
+      },
+      "Other land use or production system": {
+        "indicator_terms": null,
+        "practice_terms": null
+      }
+    }
+  }
 }

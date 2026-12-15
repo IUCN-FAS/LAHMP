@@ -434,6 +434,26 @@ function scorePractice(practice, step1) {
 // Pre-screen display logic, Step 2 Developer Specification §3.1–3.4.
 // Returns 'standard' | 'transformative' | 'hidden'.
 const PRESCREEN_KEYS = { Q1: 'q1_trees', Q2: 'q2_livestock', Q3: 'q3_set_aside', Q4: 'q4_inputs' };
+// Land-use match through the crosswalk in reference.json (land_use_crosswalk).
+// Returns true/false, or null when none of the user's labels is in the crosswalk
+// (e.g. older fixtures using IPCC labels) — the caller then falls back to the
+// previous word-fragment matching.
+function landUseCrosswalkMatch(userLabels, dataTerms, kind) {
+  const cw = (referenceData.land_use_crosswalk || {}).map || {};
+  const known = userLabels.filter(l => Object.prototype.hasOwnProperty.call(cw, l));
+  if (!known.length) return null;
+  const norm = s => s.toLowerCase().replace(/[\u2013\u2014]/g, '-').trim();
+  const terms = dataTerms.map(norm);
+  for (const label of known) {
+    const allowed = cw[label][kind];
+    if (allowed === null) return true;                       // "Other": no restriction
+    const want = allowed.map(norm);
+    if (kind === 'indicator_terms' ? terms.some(t => want.includes(t))
+                                   : terms.some(t => want.some(w => t.startsWith(w)))) return true;
+  }
+  return false;
+}
+
 function prescreenTier(p, prescreen, step1) {
   const q = (p.prescreen_question || '').toUpperCase();
   if (!PRESCREEN_KEYS[q]) return 'standard';
@@ -481,7 +501,8 @@ function getEligiblePractices() {
         return al.startsWith('none') || al.startsWith('all cropland') || al.startsWith('all land use');
       });
       if (!isUniversal) {
-        const overlap = allApp.some(a =>
+        const cwMatch = landUseCrosswalkMatch(step1.land_uses || [], allApp, 'practice_terms');
+        const overlap = cwMatch !== null ? cwMatch : allApp.some(a =>
           userLandUses.some(ul => a.toLowerCase().includes(ul) || ul.includes(a.toLowerCase().split(' ')[0]))
         );
         if (allApp.length && !overlap) return null;
@@ -532,10 +553,10 @@ function selectIndicatorGroups(step1, step2) {
       // Land use filter
       if (ind.relevant_ipcc_land_use?.length && userLandUses.length) {
         const indLU = ind.relevant_ipcc_land_use.map(l => l.toLowerCase());
-        const luPass = indLU.some(il =>
-          il === 'all categories' ||
+        const cwMatch = landUseCrosswalkMatch(step1.land_uses || [], ind.relevant_ipcc_land_use, 'indicator_terms');
+        const luPass = indLU.includes('all categories') || (cwMatch !== null ? cwMatch : indLU.some(il =>
           userLandUses.some(ul => ul.includes(il) || il.includes(ul.split(' ')[0]))
-        );
+        ));
         if (!luPass) return null;
       }
       // Hard prerequisite check
