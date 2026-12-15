@@ -2176,12 +2176,6 @@ function renderPracticeRecommendations() {
         ${guidanceHtml}
       </div>`;
     }).join('');
-  const themeHtml = renderThemes(groupByTheme(eligible));
-  const hiddenHtml = hiddenByPrescreen.length ? `<details class="hidden-practices">
-      <summary>${hiddenByPrescreen.length} practice${hiddenByPrescreen.length !== 1 ? 's' : ''} hidden by your pre-screen answers — show</summary>
-      <p class="block-desc">These practices were hidden because of your Block 2.0 answers. You can still select them.</p>
-      ${renderThemes(groupByTheme(hiddenByPrescreen))}
-    </details>` : '';
     return `<div class="theme-group">
       <div class="theme-header">
         <h3 class="theme-title">${esc(theme)}</h3>
@@ -2190,6 +2184,13 @@ function renderPracticeRecommendations() {
       <div class="practice-cards">${cards}</div>
     </div>`;
   }).join('');
+
+  const themeHtml = renderThemes(groupByTheme(eligible));
+  const hiddenHtml = hiddenByPrescreen.length ? `<details class="hidden-practices">
+      <summary>${hiddenByPrescreen.length} practice${hiddenByPrescreen.length !== 1 ? 's' : ''} hidden by your pre-screen answers — show</summary>
+      <p class="block-desc">These practices were hidden because of your Block 2.0 answers. You can still select them.</p>
+      ${renderThemes(groupByTheme(hiddenByPrescreen))}
+    </details>` : '';
 
   return block('b21', 'Block 2.1 — Practice Recommendations', `
     ${summary}
