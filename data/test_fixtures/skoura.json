@@ -1,152 +1,480 @@
 {
   "assessment_id": "DEMO-SKOURA",
   "landscape_name": "Skoura M'Daz Oasis Landscape",
-  "created_at": "2025-04-16T08:00:00.000Z",
-  "last_updated": "2025-04-16T09:00:00.000Z",
-
+  "created_at": "2024-09-01T08:00:00.000Z",
+  "last_updated": "2026-12-15T15:00:00.000Z",
   "step1": {
     "landscape_name": "Skoura M'Daz Oasis Landscape",
     "country": "Morocco",
     "admin_region": "Drâa-Tafilalet Region",
     "monitoring_programme_name": "IUCN LAHMP Pilot — Skoura M'Daz",
-
     "area_ha": 2400,
+    "ipcc_land_use_categories": [],
+    "soil_types": [],
+    "efg_codes": [
+      "T7.2",
+      "T7.3",
+      "T7.1",
+      "F1.6",
+      "T5.1"
+    ],
     "map_click_lng": -6.9,
     "map_click_lat": 31.1,
-    "efg_codes": ["T7.2", "T7.5", "T4.2"],
-    "ipcc_land_use_categories": ["Grassland and Pasture", "Agroforestry", "Irrigated Cropland"],
-    "soil_types": [
-      "Mineral Soils — High Activity Clay (HAC)",
-      "Mineral Soils — Arid and Semi-Arid Soils"
+    "description": "The Skoura M'Daz oasis landscape in the Drâa-Tafilalet Region is a pre-Saharan agropastoral system built around traditional palmerie cultivation and communal rangelands. The IUCN LAHMP pilot focuses on establishing a baseline monitoring programme across approximately 2400 ha covering irrigated date palm groves, agroforestry plots, and semi-natural grassland.",
+    "land_uses": [
+      "Perennial / tree crops",
+      "Agroforestry or silvopastoral systems",
+      "Annual cropland",
+      "Natural or semi-natural grassland, savanna or shrub-steppe"
     ],
-
-    "description": "The Skoura M'Daz oasis landscape in the Drâa-Tafilalet Region is a pre-Saharan agropastoral system built around traditional palmerie cultivation and communal rangelands. The IUCN LAHMP pilot focuses on establishing a baseline monitoring programme across approximately 2,400 ha covering irrigated date palm groves, agroforestry plots, and semi-natural grassland.",
-
-    "land_uses": ["Grassland and Pasture", "Agroforestry", "Irrigated Cropland"],
-
     "crops": [
-      "Dates (Phoenix dactylifera)",
-      "Wheat (Triticum aestivum)",
-      "Alfalfa (Medicago sativa)"
+      "Dates",
+      "Olive",
+      "Alfalfa for fodder",
+      "Wheat",
+      "Barley"
     ],
-    "livestock": ["Cattle", "Sheep", "Goats"],
-
+    "livestock": [
+      "Small ruminants (sheep, goats)",
+      "Large ruminants (cattle, buffalo)"
+    ],
     "land_use_composition": [
-      { "category": "Grassland and Pasture",  "area_pct": 50 },
-      { "category": "Agroforestry",           "area_pct": 30 },
-      { "category": "Irrigated Cropland",     "area_pct": 20 }
+      {
+        "category": "Perennial / tree crops",
+        "area_pct": 20
+      },
+      {
+        "category": "Agroforestry or silvopastoral systems",
+        "area_pct": 15
+      },
+      {
+        "category": "Annual cropland",
+        "area_pct": 10
+      },
+      {
+        "category": "Natural or semi-natural grassland, savanna or shrub-steppe",
+        "area_pct": 55
+      }
     ],
-
     "pressures": [
-      { "id": 1,  "name": "Intensive tillage",                                       "status": "ongoing",      "confidence": "high" },
-      { "id": 2,  "name": "Soil compaction by heavy machinery",                      "status": "ongoing",      "confidence": "high" },
-      { "id": 3,  "name": "Excessive synthetic fertilizer application",              "status": "ongoing",      "confidence": "high" },
-      { "id": 4,  "name": "Excessive pesticide application (insecticides)",          "status": "not_relevant", "confidence": "high" },
-      { "id": 5,  "name": "Excessive herbicide application",                         "status": "ongoing",      "confidence": "high" },
-      { "id": 6,  "name": "Excessive fungicide application",                         "status": "not_relevant", "confidence": "high" },
-      { "id": 7,  "name": "Excessive nematicide application",                        "status": "not_relevant", "confidence": "high" },
-      { "id": 8,  "name": "Excessive rodenticide application",                       "status": "ongoing",      "confidence": "high" },
-      { "id": 9,  "name": "Excessive molluscicide application",                      "status": "ongoing",      "confidence": "high" },
-      { "id": 10, "name": "Soil fumigation",                                         "status": "not_relevant", "confidence": "high" },
-      { "id": 11, "name": "Excessive application of manure or organic waste",        "status": "not_relevant", "confidence": "high" },
-      { "id": 12, "name": "Excessive irrigation",                                    "status": "not_relevant", "confidence": "high" },
-      { "id": 13, "name": "Monoculture / loss of crop diversity",                    "status": "not_relevant", "confidence": "high" },
-      { "id": 14, "name": "Removal of crop residues",                                "status": "not_relevant", "confidence": "high" },
-      { "id": 15, "name": "Unsustainable water abstraction",                         "status": "not_relevant", "confidence": "high" },
-      { "id": 16, "name": "Drainage or irrigation infrastructure modification",      "status": "not_relevant", "confidence": "high" },
-      { "id": 17, "name": "Water pollution from internal sources",                   "status": "not_relevant", "confidence": "high" },
-      { "id": 18, "name": "Overgrazing",                                             "status": "not_relevant", "confidence": "high" },
-      { "id": 19, "name": "Removal of non-crop vegetation",                          "status": "not_relevant", "confidence": "high" },
-      { "id": 20, "name": "Overextraction of wood / biomass",                        "status": "not_relevant", "confidence": "high" },
-      { "id": 21, "name": "Introduction or spread of invasive species",              "status": "not_relevant", "confidence": "high" },
-      { "id": 22, "name": "Land-use change",                                         "status": "ongoing",      "confidence": "high" },
-      { "id": 23, "name": "Landscape fragmentation",                                 "status": "ongoing",      "confidence": "high" },
-      { "id": 24, "name": "Fire",                                                    "status": "not_relevant", "confidence": "high" },
-      { "id": 25, "name": "Soil pollution by heavy metals or POPs",                  "status": "not_relevant", "confidence": "high" },
-      { "id": 26, "name": "External pollution from upstream/neighbouring",           "status": "not_relevant", "confidence": "high" },
-      { "id": 27, "name": "Abandonment of traditional land management",              "status": "not_relevant", "confidence": "high" },
-      { "id": 28, "name": "Other (free text)",                                       "status": "not_relevant", "confidence": "high" }
+      {
+        "id": 12,
+        "status": "not_sure",
+        "confidence": "high"
+      },
+      {
+        "id": 15,
+        "status": "ongoing",
+        "confidence": "high"
+      },
+      {
+        "id": 18,
+        "status": "ongoing",
+        "confidence": "high"
+      },
+      {
+        "id": 20,
+        "status": "ongoing",
+        "confidence": "high"
+      },
+      {
+        "id": 24,
+        "status": "past",
+        "confidence": "high"
+      },
+      {
+        "id": 27,
+        "status": "ongoing",
+        "confidence": "high"
+      }
     ],
-
     "challenges": [
-      { "id": 1,  "name": "Soil fertility decline",                                      "confidence": "high", "pre_populated": true, "confirmed": true },
-      { "id": 2,  "name": "Soil organic matter depletion",                               "confidence": "high", "pre_populated": true, "confirmed": true },
-      { "id": 3,  "name": "Soil erosion",                                                "confidence": "high", "pre_populated": true, "confirmed": true },
-      { "id": 4,  "name": "Soil compaction",                                             "confidence": "high", "pre_populated": true, "confirmed": true },
-      { "id": 5,  "name": "Soil salinisation",                                           "confidence": "high", "pre_populated": true, "confirmed": true },
-      { "id": 6,  "name": "Soil pH imbalance",                                           "confidence": "high", "pre_populated": true, "confirmed": true },
-      { "id": 7,  "name": "Soil structure degradation",                                  "confidence": "high", "pre_populated": true, "confirmed": true },
-      { "id": 8,  "name": "Soil contamination by pollutants",                            "confidence": "high", "pre_populated": true, "confirmed": true },
-      { "id": 10, "name": "Reduced soil water retention",                                "confidence": "high", "pre_populated": true, "confirmed": true },
-      { "id": 13, "name": "Surface water pollution",                                     "confidence": "high", "pre_populated": true, "confirmed": true },
-      { "id": 14, "name": "Nutrient runoff and leaching",                                "confidence": "high", "pre_populated": true, "confirmed": true },
-      { "id": 15, "name": "Pathogen contamination of soil and water",                    "confidence": "high", "pre_populated": true, "confirmed": true },
-      { "id": 17, "name": "Aquatic biodiversity decline",                                "confidence": "high", "pre_populated": true, "confirmed": true },
-      { "id": 18, "name": "Eutrophication of water bodies and soils",                    "confidence": "high", "pre_populated": true, "confirmed": true },
-      { "id": 19, "name": "Overall biodiversity decline",                                "confidence": "high", "pre_populated": true, "confirmed": true },
-      { "id": 20, "name": "Habitat connectivity loss",                                   "confidence": "high", "pre_populated": true, "confirmed": true },
-      { "id": 21, "name": "Pollinator decline",                                          "confidence": "high", "pre_populated": true, "confirmed": true },
-      { "id": 22, "name": "Soil biodiversity decline",                                   "confidence": "high", "pre_populated": true, "confirmed": true },
-      { "id": 23, "name": "Vegetation diversity loss",                                   "confidence": "high", "pre_populated": true, "confirmed": true },
-      { "id": 24, "name": "Loss of agrobiodiversity",                                    "confidence": "high", "pre_populated": true, "confirmed": true },
-      { "id": 25, "name": "Decline in natural pest regulation capacity",                 "confidence": "high", "pre_populated": true, "confirmed": true },
-      { "id": 26, "name": "Pest outbreaks",                                              "confidence": "high", "pre_populated": true, "confirmed": true },
-      { "id": 28, "name": "Animal disease outbreaks",                                    "confidence": "high", "pre_populated": true, "confirmed": true },
-      { "id": 29, "name": "Weed pressure and herbicide resistance",                      "confidence": "high", "pre_populated": true, "confirmed": true },
-      { "id": 30, "name": "Invasive species establishment and spread",                   "confidence": "high", "pre_populated": true, "confirmed": true },
-      { "id": 32, "name": "Increased vulnerability to extreme weather events",           "confidence": "high", "pre_populated": true, "confirmed": true },
-      { "id": 33, "name": "Degradation of landscape mosaic and traditional habitats",    "confidence": "high", "pre_populated": true, "confirmed": true },
-      { "id": 34, "name": "Increasing dependence on external inputs",                    "confidence": "high", "pre_populated": true, "confirmed": true }
+      {
+        "id": 1,
+        "confidence": "high",
+        "pre_populated": true,
+        "confirmed": true
+      },
+      {
+        "id": 2,
+        "confidence": "high",
+        "pre_populated": true,
+        "confirmed": true
+      },
+      {
+        "id": 3,
+        "confidence": "high",
+        "pre_populated": true,
+        "confirmed": true
+      },
+      {
+        "id": 4,
+        "confidence": "high",
+        "pre_populated": true,
+        "confirmed": false
+      },
+      {
+        "id": 5,
+        "confidence": "high",
+        "pre_populated": true,
+        "confirmed": true
+      },
+      {
+        "id": 7,
+        "confidence": "high",
+        "pre_populated": true,
+        "confirmed": false
+      },
+      {
+        "id": 8,
+        "confidence": "medium",
+        "pre_populated": true,
+        "confirmed": false
+      },
+      {
+        "id": 9,
+        "confidence": "high",
+        "pre_populated": true,
+        "confirmed": true
+      },
+      {
+        "id": 10,
+        "confidence": "high",
+        "pre_populated": true,
+        "confirmed": true
+      },
+      {
+        "id": 11,
+        "confidence": "high",
+        "pre_populated": true,
+        "confirmed": false
+      },
+      {
+        "id": 12,
+        "confidence": "high",
+        "pre_populated": true,
+        "confirmed": true
+      },
+      {
+        "id": 18,
+        "confidence": "high",
+        "pre_populated": true,
+        "confirmed": false
+      },
+      {
+        "id": 19,
+        "confidence": "high",
+        "pre_populated": true,
+        "confirmed": false
+      },
+      {
+        "id": 22,
+        "confidence": "high",
+        "pre_populated": true,
+        "confirmed": false
+      },
+      {
+        "id": 23,
+        "confidence": "high",
+        "pre_populated": true,
+        "confirmed": true
+      },
+      {
+        "id": 24,
+        "confidence": "high",
+        "pre_populated": true,
+        "confirmed": true
+      },
+      {
+        "id": 27,
+        "confidence": "high",
+        "pre_populated": true,
+        "confirmed": false
+      },
+      {
+        "id": 29,
+        "confidence": "high",
+        "pre_populated": true,
+        "confirmed": false
+      },
+      {
+        "id": 30,
+        "confidence": "high",
+        "pre_populated": true,
+        "confirmed": false
+      },
+      {
+        "id": 32,
+        "confidence": "high",
+        "pre_populated": true,
+        "confirmed": true
+      },
+      {
+        "id": 34,
+        "confidence": "high",
+        "pre_populated": true,
+        "confirmed": false
+      }
     ],
-
     "services": [
-      { "id": 1,  "name": "Crop provisioning services",            "selected": true, "priority_rank": 1, "pre_populated": true },
-      { "id": 2,  "name": "Grazed biomass provisioning services",  "selected": true, "priority_rank": 2, "pre_populated": true },
-      { "id": 11, "name": "Global climate regulation services",    "selected": true, "priority_rank": 3, "pre_populated": true },
-      { "id": 15, "name": "Soil quality regulation services",      "selected": true, "priority_rank": 4, "pre_populated": true },
-      { "id": 16, "name": "Soil erosion control services",         "selected": true, "priority_rank": 5, "pre_populated": true },
-      { "id": 20, "name": "Water purification — other pollutants", "selected": true, "priority_rank": 6, "pre_populated": true }
+      {
+        "id": 1,
+        "selected": true,
+        "priority_rank": 2,
+        "pre_populated": true
+      },
+      {
+        "id": 2,
+        "selected": true,
+        "priority_rank": null,
+        "pre_populated": true
+      },
+      {
+        "id": 3,
+        "selected": true,
+        "priority_rank": null,
+        "pre_populated": true
+      },
+      {
+        "id": 5,
+        "selected": true,
+        "priority_rank": null,
+        "pre_populated": true
+      },
+      {
+        "id": 7,
+        "selected": false,
+        "priority_rank": null,
+        "pre_populated": true
+      },
+      {
+        "id": 8,
+        "selected": true,
+        "priority_rank": null,
+        "pre_populated": true
+      },
+      {
+        "id": 9,
+        "selected": true,
+        "priority_rank": 1,
+        "pre_populated": true
+      },
+      {
+        "id": 11,
+        "selected": false,
+        "priority_rank": null,
+        "pre_populated": true
+      },
+      {
+        "id": 12,
+        "selected": false,
+        "priority_rank": null,
+        "pre_populated": true
+      },
+      {
+        "id": 13,
+        "selected": true,
+        "priority_rank": null,
+        "pre_populated": true
+      },
+      {
+        "id": 15,
+        "selected": true,
+        "priority_rank": null,
+        "pre_populated": true
+      },
+      {
+        "id": 16,
+        "selected": true,
+        "priority_rank": 3,
+        "pre_populated": true
+      },
+      {
+        "id": 17,
+        "selected": false,
+        "priority_rank": null,
+        "pre_populated": true
+      },
+      {
+        "id": 18,
+        "selected": false,
+        "priority_rank": null,
+        "pre_populated": true
+      },
+      {
+        "id": 19,
+        "selected": false,
+        "priority_rank": null,
+        "pre_populated": true
+      },
+      {
+        "id": 20,
+        "selected": false,
+        "priority_rank": null,
+        "pre_populated": true
+      },
+      {
+        "id": 21,
+        "selected": true,
+        "priority_rank": null,
+        "pre_populated": true
+      },
+      {
+        "id": 22,
+        "selected": false,
+        "priority_rank": null,
+        "pre_populated": true
+      },
+      {
+        "id": 25,
+        "selected": false,
+        "priority_rank": null,
+        "pre_populated": true
+      },
+      {
+        "id": 26,
+        "selected": false,
+        "priority_rank": null,
+        "pre_populated": true
+      },
+      {
+        "id": 27,
+        "selected": false,
+        "priority_rank": null,
+        "pre_populated": true
+      },
+      {
+        "id": 28,
+        "selected": false,
+        "priority_rank": null,
+        "pre_populated": true
+      },
+      {
+        "id": 29,
+        "selected": false,
+        "priority_rank": null,
+        "pre_populated": true
+      },
+      {
+        "id": 30,
+        "selected": true,
+        "priority_rank": null,
+        "pre_populated": true
+      },
+      {
+        "id": 32,
+        "selected": false,
+        "priority_rank": null,
+        "pre_populated": true
+      },
+      {
+        "id": 34,
+        "selected": false,
+        "priority_rank": null,
+        "pre_populated": true
+      },
+      {
+        "id": 35,
+        "selected": false,
+        "priority_rank": null,
+        "pre_populated": true
+      }
     ]
   },
-
   "step2": {
     "prescreen": {
-      "q1_trees":     "open",
+      "q1_trees": "open",
       "q2_livestock": "open",
-      "q3_set_aside": "open",
-      "q4_inputs":    "open"
+      "q3_set_aside": "open_conditionally",
+      "q4_inputs": "open_conditionally"
     },
     "selected_practices": [
-      { "p_code": "P01", "name": "Reduce or eliminate tillage",                                               "theme": "Soil Management",                  "tier": "standard", "score": 0 },
-      { "p_code": "P02", "name": "Maintain permanent soil cover",                                             "theme": "Soil Management",                  "tier": "standard", "score": 0 },
-      { "p_code": "P07", "name": "Detoxify and restore degraded soils",                                       "theme": "Soil Management",                  "tier": "standard", "score": 0 },
-      { "p_code": "P08", "name": "Implement crop rotation",                                                   "theme": "Crop System Diversification",       "tier": "standard", "score": 0 },
-      { "p_code": "P21", "name": "Implement rotational and managed grazing",                                  "theme": "Livestock and Pasture Management",  "tier": "standard", "score": 0 },
-      { "p_code": "P22", "name": "Reduce stocking densities",                                                 "theme": "Livestock and Pasture Management",  "tier": "standard", "score": 0 },
-      { "p_code": "P30", "name": "Establish or restore field margins, flower strips, and herb edges",         "theme": "Habitat and Landscape Management",  "tier": "standard", "score": 0 },
-      { "p_code": "P35", "name": "Restore and maintain traditional farming landscapes and practices",         "theme": "Habitat and Landscape Management",  "tier": "standard", "score": 0 }
+      {
+        "p_code": "P19",
+        "name": "Optimise irrigation efficiency",
+        "theme": "Water Management",
+        "tier": "standard",
+        "score": 11
+      },
+      {
+        "p_code": "P17",
+        "name": "Harvest and efficiently manage water on-farm",
+        "theme": "Water Management",
+        "tier": "standard",
+        "score": 11
+      },
+      {
+        "p_code": "P21",
+        "name": "Implement rotational and managed grazing",
+        "theme": "Livestock and Pasture Management",
+        "tier": "standard",
+        "score": 6
+      },
+      {
+        "p_code": "P24",
+        "name": "Restore and manage degraded pastures and grasslands",
+        "theme": "Livestock and Pasture Management",
+        "tier": "standard",
+        "score": 6
+      },
+      {
+        "p_code": "P26",
+        "name": "Establish or maintain agroforestry systems",
+        "theme": "Agroforestry and Tree Integration",
+        "tier": "standard",
+        "score": 7
+      },
+      {
+        "p_code": "P11",
+        "name": "Use locally adapted, diverse, and resilient crop varieties and livestock breeds",
+        "theme": "Crop System Diversification",
+        "tier": "standard",
+        "score": 4
+      },
+      {
+        "p_code": "P35",
+        "name": "Restore and maintain traditional farming landscapes and practices",
+        "theme": "Habitat and Landscape Management",
+        "tier": "standard",
+        "score": 3
+      },
+      {
+        "p_code": "P04",
+        "name": "Apply compost and organic amendments",
+        "theme": "Soil Management",
+        "tier": "standard",
+        "score": 8
+      }
     ],
     "practice_count": 8,
-    "theme_counts": {
-      "Soil Management": 3,
-      "Crop System Diversification": 1,
-      "Livestock and Pasture Management": 2,
-      "Habitat and Landscape Management": 2
-    },
-    "standard_count": 8,
+    "theme_counts": {},
+    "standard_count": 0,
     "transformative_count": 0
   },
-
   "step3": {
     "team_types": [
-      { "type": "C", "count": 2 },
-      { "type": "B", "count": 3 }
+      {
+        "type": "B",
+        "count": 3
+      },
+      {
+        "type": "C",
+        "count": 2
+      }
     ],
     "willingness_recruit": "yes_any",
     "willingness_recruit_roles": "",
-    "days_by_type": { "C": 30, "B": 20 },
+    "days_by_type": {
+      "B": 20,
+      "C": 30
+    },
     "willingness_time": "yes_modestly",
-    "equipment_capabilities": [1, 2, 4, 8],
+    "equipment_capabilities": [
+      1,
+      2,
+      4,
+      8
+    ],
     "willingness_equipment": "yes_specific",
     "willingness_equipment_categories": [],
     "budget_tier": 2,
@@ -154,22 +482,85 @@
     "site_count": 3,
     "site_distribution": "single_landscape",
     "access_calendar": [
-      { "month": "January",   "access": "accessible",  "reason": "" },
-      { "month": "February",  "access": "accessible",  "reason": "" },
-      { "month": "March",     "access": "accessible",  "reason": "" },
-      { "month": "April",     "access": "accessible",  "reason": "" },
-      { "month": "May",       "access": "accessible",  "reason": "" },
-      { "month": "June",      "access": "constrained", "reason": "Summer heat — restricted field access" },
-      { "month": "July",      "access": "constrained", "reason": "Summer heat — restricted field access" },
-      { "month": "August",    "access": "accessible",  "reason": "" },
-      { "month": "September", "access": "accessible",  "reason": "" },
-      { "month": "October",   "access": "accessible",  "reason": "" },
-      { "month": "November",  "access": "accessible",  "reason": "" },
-      { "month": "December",  "access": "accessible",  "reason": "" }
+      {
+        "month": "January",
+        "access": "accessible",
+        "reason": ""
+      },
+      {
+        "month": "February",
+        "access": "accessible",
+        "reason": ""
+      },
+      {
+        "month": "March",
+        "access": "accessible",
+        "reason": ""
+      },
+      {
+        "month": "April",
+        "access": "accessible",
+        "reason": ""
+      },
+      {
+        "month": "May",
+        "access": "accessible",
+        "reason": ""
+      },
+      {
+        "month": "June",
+        "access": "constrained",
+        "reason": "Summer heat — restricted field access"
+      },
+      {
+        "month": "July",
+        "access": "constrained",
+        "reason": "Summer heat — restricted field access"
+      },
+      {
+        "month": "August",
+        "access": "constrained",
+        "reason": "Summer heat — restricted field access"
+      },
+      {
+        "month": "September",
+        "access": "accessible",
+        "reason": ""
+      },
+      {
+        "month": "October",
+        "access": "accessible",
+        "reason": ""
+      },
+      {
+        "month": "November",
+        "access": "accessible",
+        "reason": ""
+      },
+      {
+        "month": "December",
+        "access": "accessible",
+        "reason": ""
+      }
     ],
-    "capacity_profile": null
+    "capacity_profile": {
+      "max_protocol_level": 2,
+      "available_days_total": 50,
+      "per_site_days": 16.666666666666668,
+      "equipment_ids": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "budget_tier": 2,
+      "willingness_profile": {
+        "recruit": true,
+        "time": true,
+        "equipment": true
+      }
+    }
   },
-
   "step4_outputs": {
     "practice_chains": [],
     "selected_indicator_groups": [],
@@ -177,6 +568,11 @@
     "protocol_assignments": [],
     "trimmed_groups": [],
     "calendar": [],
-    "narrative": { "paragraph1": "", "paragraph2": "", "paragraph3": "", "paragraph4": "" }
+    "narrative": {
+      "paragraph1": "",
+      "paragraph2": "",
+      "paragraph3": "",
+      "paragraph4": ""
+    }
   }
 }
