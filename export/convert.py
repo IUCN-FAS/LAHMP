@@ -475,6 +475,15 @@ def export_reference(practices, indicators):
 # ---------------------------------------------------------------------------
 
 if __name__ == "__main__":
+    # GUARD (2026-12-15): data/*.json now hold corrections that are NOT in the Excel
+    # sources (current practice codes, P44, F3.3/P06/P36 history, profile states,
+    # equipment/seasonal/reference fields). Running this script overwrites them.
+    # See docs/practice_code_mapping.md. Pass --force only after the Excel files
+    # in raw/ have been aligned with the JSON files.
+    if "--force" not in sys.argv:
+        sys.exit("convert.py is disabled: the JSON files in data/ contain corrections "
+                 "not present in raw/*.xlsx. Align the Excel files first, then run "
+                 "with --force. See docs/practice_code_mapping.md.")
     print("LAHMP Excel -> JSON export")
     print(f"  Source: {RAW}")
     print(f"  Output: {DATA}")
