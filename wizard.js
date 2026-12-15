@@ -3144,9 +3144,12 @@ async function init() {
     const wrap = e.target.closest?.('.tooltip-wrap');
     if (wrap) positionTooltip(wrap);
   });
-  window.addEventListener('scroll', () => {
-    document.querySelectorAll('.tooltip-wrap.is-open').forEach(el => el.classList.remove('is-open'));
-  }, { passive: true });
+  // Any scroll (window or an inner scrolling panel): keep visible tooltips on their icon
+  const repositionVisibleTooltips = () => document
+    .querySelectorAll('.tooltip-wrap:hover, .tooltip-wrap:focus-within, .tooltip-wrap.is-open')
+    .forEach(positionTooltip);
+  window.addEventListener('scroll', repositionVisibleTooltips, { passive: true, capture: true });
+  window.addEventListener('resize', repositionVisibleTooltips, { passive: true });
 
   // Tooltip tap-toggle (mobile) and global close
   document.addEventListener('click', e => {
