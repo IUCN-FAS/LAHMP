@@ -86,6 +86,7 @@ Test fixtures (load pre-filled assessment):
 
 | Issue | Detail |
 |---|---|
+| JSON ahead of Excel (Dec 2026) | Since PR #2, data corrections are made in `data/*.json` only, and `export/convert.py` cannot rebuild several fields the site uses. Full list of what to back-port and why `convert.py` must not be run: `docs/excel_backport.md`. |
 | `data/indicators.json` edited directly | Profiles 14/19/22/23/37/38 B1/B2 linkages and EFG additions (profiles 1,6,17,18) were made directly in JSON, not in the Excel master. Before the next `convert.py` run, back-port all manual JSON edits to `raw/LAHMP_Indicator_Linkage_Matrix.xlsx` — otherwise they will be overwritten. |
 | `area_ha` no soft validation warning | `min="0"` is on the HTML input, but Step 1 completion does not check for a valid area value. A user can proceed with `area_ha = null` or `0`. No toast/warning exists. Low priority — the field is optional context, not used in the algorithm. |
 | `land_use_composition` sum not enforced | Visual feedback (green/amber/red total) exists but the user can proceed with total ≠ 100%. Not blocked in Step 1 completion check. A sum > 100 produces inflated fractions in `pressureAreaFraction()` but does not crash. |
