@@ -5333,5 +5333,36 @@
         "practice_terms": null
       }
     }
+  },
+  "narrative_efg_by_land_use": {
+    "_note": "PROPOSAL (Claude, 15.12.2026), to be validated by the IUCN team. Used only to order EFGs in the Step 4 narrative: EFGs consistent with the declared Block 2 land uses are named first; others are not named.",
+    "map": {
+      "Annual cropland": [
+        "T7.1"
+      ],
+      "Perennial / tree crops": [
+        "T7.3"
+      ],
+      "Permanent grassland / pasture / rangeland": [
+        "T7.2",
+        "T7.5"
+      ],
+      "Mixed crop–livestock systems": [
+        "T7.1",
+        "T7.2"
+      ],
+      "Agroforestry or silvopastoral systems": [
+        "T7.3"
+      ],
+      "Plantation forestry": [
+        "T7.3"
+      ],
+      "Rice paddies and other flooded cropland": [
+        "F3.3"
+      ],
+      "Aquaculture and fishponds": [
+        "F3.4"
+      ]
+    }
   }
 }
