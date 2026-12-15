@@ -373,6 +373,9 @@ function conditionalityMet(text, step1) {
   return true;
 }
 
+// Last known confirmation of each challenge in this session (see Block 4 change handler)
+const _challengeConfirmMemory = {};
+
 function prepopulateChallenges(pressures, landUseComposition) {
   const mapping = referenceData.pressure_to_challenge_mapping || {};
   const challengeMap = {};
@@ -962,6 +965,9 @@ function runStep4Algorithm() {
     ? ` — a landscape characterised by ${efgNames.slice(0, 2).join(' and ')} ecosystems`
     : '';
 
+  const nPress = (step1.pressures || []).filter(p => p.status !== 'not_relevant').length;
+  const nChal  = (step1.challenges || []).filter(c => c.confirmed).length;
+
   window.assessment.step4_outputs = {
     practice_chains,
     selected_indicator_groups: rawGroups,
@@ -970,7 +976,7 @@ function runStep4Algorithm() {
     trimmed_groups,
     calendar,
     narrative: {
-      paragraph1: `Your monitoring programme has been designed specifically for ${step1.landscape_name || 'your landscape'}${step1.country ? ', ' + step1.country : ''}${efgContext}. In Step 1, you identified ${(step1.pressures||[]).filter(p=>p.status!=='not_relevant').length} pressures currently affecting your land${ongoingPressures.length ? ' — particularly ' + ongoingPressures.join(', ') : ''}. These pressures are contributing to ${(step1.challenges||[]).filter(c=>c.confirmed).length} confirmed land health challenges${topChallenges.length ? ', with ' + topChallenges.join(', ') + ' being the most significant' : ''}.`,
+      paragraph1: `Your monitoring programme has been designed specifically for ${step1.landscape_name || 'your landscape'}${step1.country ? ', ' + step1.country : ''}${efgContext}. In Step 1, you identified ${nPress} pressure${nPress !== 1 ? 's' : ''} currently affecting your land${ongoingPressures.length ? ' — particularly ' + ongoingPressures.join(', ') : ''}. ${nPress !== 1 ? 'These pressures are' : 'This pressure is'} contributing to ${nChal} confirmed land health challenge${nChal !== 1 ? 's' : ''}${topChallenges.length ? ', with ' + topChallenges.join(', ') + ' being the most significant' : ''}.`,
       paragraph2: `In Step 2, you selected ${(step2.selected_practices||[]).length} sustainable land management practice${(step2.selected_practices||[]).length!==1?'s':''} across ${practice_chains.length} theme${practice_chains.length!==1?'s':''}. The ecosystem services you most want to see recover are${topServices.length ? ': ' + topServices.join(', ') : ' as described in your profile'}.`,
       paragraph3: (function() {
         const activeCount   = protocol_assignments.filter(g => !g.protocol_pending).length;
@@ -1956,10 +1962,13 @@ function initBlock4Events() {
       for (const m of manual) {
         if (!merged.find(c => c.id === m.id)) merged.push(m);
       }
-      // Keep confirmed state from previous saves
+      // Keep confirmed state from previous saves. A challenge that drops out of the list
+      // (its pressure set to 'not relevant') keeps its last state if it comes back later.
+      window.assessment.step1.challenges.forEach(pc => { _challengeConfirmMemory[pc.id] = !!pc.confirmed; });
       merged.forEach(c => {
         const prev = window.assessment.step1.challenges.find(pc => pc.id === c.id);
         if (prev) c.confirmed = prev.confirmed;
+        else if (c.id in _challengeConfirmMemory) c.confirmed = _challengeConfirmMemory[c.id];
       });
       window.assessment.step1.challenges = merged;
       rerenderBlock5();
@@ -2936,8 +2945,14 @@ function getStepRequirements(step) {
     const hasPressures  = s1.pressures.some(p => p.status === 'ongoing' || p.status === 'past');
     const hasChallenges = s1.challenges.some(c => c.confirmed);
     const hasServices   = s1.services.some(s => s.selected);
+    const compTotal     = (s1.land_use_composition || []).reduce((a, c) => a + (Number(c.area_pct) || 0), 0);
     return [
       { label: 'Landscape name',                 done: !!s1.landscape_name.trim() },
+      { label: 'Country',                        done: !!(s1.country || '').trim() },
+      ...(s1.area_ha !== null && s1.area_ha !== '' && Number(s1.area_ha) < 0
+          ? [{ label: 'Area cannot be negative', done: false }] : []),
+      ...(compTotal > 100
+          ? [{ label: `Land use composition is ${compTotal}% (max. 100%)`, done: false }] : []),
       { label: `EFGs selected${s1.efg_codes.length ? ' (' + s1.efg_codes.length + ')' : ''}`,
                                                   done: s1.efg_codes.length > 0 },
       { label: 'Land uses selected',             done: s1.land_uses.length > 0 },
@@ -3018,6 +3033,9 @@ function validateStep(n) {
     if (!s.country.trim())        { showToast('Please enter a country.'); return false; }
     if (!s.efg_codes.length)      { showToast('Please select at least one EFG in Block 1.2.'); return false; }
     if (!s.land_uses.length)      { showToast('Please select at least one land use in Block 2.'); return false; }
+    if (s.area_ha !== null && s.area_ha !== '' && Number(s.area_ha) < 0) { showToast('The total area cannot be negative.'); return false; }
+    const compTotal = (s.land_use_composition || []).reduce((a, c) => a + (Number(c.area_pct) || 0), 0);
+    if (compTotal > 100) { showToast(`Land use composition adds up to ${compTotal}%. Please bring it to 100% or less.`); return false; }
   }
   if (n === 2) {
     const pre = window.assessment.step2.prescreen;
