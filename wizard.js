@@ -3153,6 +3153,8 @@ function _pbStepClickHandler(e) {
   if (!targetStep || targetStep === currentStep) return;
   // In normal mode prevent skipping ahead (only done steps + current are clickable)
   if (!window.demoMode && targetStep > currentStep) return;
+  // Demo mode can jump straight to the plan: compute it from the demo inputs first
+  if (window.demoMode && targetStep === 4) renderStep4();
   showStep(targetStep);
 }
 
