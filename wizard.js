@@ -1238,18 +1238,31 @@ function lngLatToGridKey(lng, lat) {
 
 // Render a pre-checked checklist of EFG codes from a map-click result.
 // codes = array of EFG code strings (may be empty).
-function renderEfgChecklistHtml(codes) {
+// Agricultural EFGs pre-ticked after a map click (intensive land-use biome and
+// anthropogenic wetlands). Everything else found in the cell is listed unticked.
+const EFG_PRETICK = /^(T7\.[1235]|F3\.[34])$/;   // T7.4 = urban, not agricultural
+
+function renderEfgChecklistHtml(codes, opts = {}) {
   if (!codes || !codes.length) {
     return '<p class="efg-checklist-hint">Click on the map to find EFGs for your location.</p>';
   }
   const efgs  = window.lahmpData.metadata?.efgs || {};
-  const items = codes.map(code => {
+  let list = [...codes];
+  if (opts.fromMap) {
+    // The global grid never contains T7.1 (Annual croplands): always offer it, unticked.
+    if (!list.includes('T7.1')) list.push('T7.1');
+    const ticked = c => EFG_PRETICK.test(c) && c !== 'T7.1';
+    list.sort((a, b) => (ticked(b) - ticked(a)) || (b === 'T7.1') - (a === 'T7.1'));
+  }
+  const isTicked = code => !opts.fromMap || (EFG_PRETICK.test(code) && code !== 'T7.1');
+  const items = list.map(code => {
     const efg  = efgs[code];
     const name = efg ? efg.name : code;
     const desc = efg ? efg.description : '';
     const tip  = desc ? desc.slice(0, 400) + (desc.length > 400 ? '…' : '') : '';
-    return `<label class="efg-checklist-item is-checked">
-      <input type="checkbox" class="efg-map-cb" value="${esc(code)}" checked>
+    const on = isTicked(code);
+    return `<label class="efg-checklist-item${on ? ' is-checked' : ''}">
+      <input type="checkbox" class="efg-map-cb" value="${esc(code)}"${on ? ' checked' : ''}>
       <span class="efg-checklist-code">${esc(code)}</span>
       <span class="efg-checklist-name">${esc(name)}</span>
       ${tip ? `<span class="efg-info" tabindex="0" title="${esc(tip)}">ⓘ</span>` : ''}
@@ -1307,7 +1320,7 @@ function initEfgMapEvents() {
 
     const checklistEl = document.getElementById('efg-map-checklist');
     if (checklistEl) {
-      checklistEl.innerHTML = renderEfgChecklistHtml(codes);
+      checklistEl.innerHTML = renderEfgChecklistHtml(codes, { fromMap: true });
       checklistEl.querySelectorAll('.efg-map-cb').forEach(cb => {
         cb.addEventListener('change', () =>
           cb.closest('.efg-checklist-item').classList.toggle('is-checked', cb.checked)
