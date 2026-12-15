@@ -954,7 +954,13 @@ function runStep4Algorithm() {
   }, 0);
 
   // EFG context for narrative
-  const efgNames = (step1.efg_codes || []).map(code => {
+  // EFGs consistent with the declared land uses are named first; if any match, only those
+  // are named (map pre-ticks can include EFGs absent from the landscape). See reference.json.
+  const luEfgMap = referenceData.narrative_efg_by_land_use?.map || {};
+  const luEfgs = new Set((step1.land_uses || []).flatMap(lu => luEfgMap[lu] || []));
+  const codes = step1.efg_codes || [];
+  const matching = codes.filter(c => luEfgs.has(c));
+  const efgNames = (matching.length ? matching : codes).map(code => {
     const opt = (referenceData.efg_options || []).find(e => e.code === code);
     return opt ? opt.name : code;
   });
