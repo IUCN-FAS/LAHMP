@@ -1917,5 +1917,49 @@
     "field_observation_checklist": "1. Is there a documented whole-farm management plan that addresses interactions between soil, crops, livestock, water, and habitat? (Yes — documented / Informal / No)\n2. Is the farmer able to articulate how different farm enterprises and elements are connected? (Yes — clear systemic understanding / Partial / No — managed as separate departments)\n3. Evidence of adaptive management — practices adjusted in response to observed results? (Yes — documented changes / Informal adaptation / No adaptation)\n4. Is the farm monitoring its own performance across multiple dimensions beyond yield? (Yes — multiple indicators / Yield only / No self-monitoring)",
     "evidence_correct": "Whole-farm management plan documented addressing multiple farm dimensions. Farmer articulates systemic connections between farm elements. Evidence of adaptive management — practices adjusted based on observed outcomes. Multiple performance indicators being tracked beyond yield alone.",
     "evidence_non_implementation": "Farm managed as entirely separate enterprises with no cross-cutting planning. Farmer focused exclusively on individual crop or livestock performance metrics. No adaptive response to observed problems — same management regardless of outcomes. No self-monitoring beyond production yields."
+  },
+  {
+    "p_code": "P44",
+    "name": "Adapt mowing regimes: delayed first cut and sectional cutting",
+    "theme": "Habitat and Landscape Management",
+    "rationale": "DRAFT — added 2026-12-15 to restore a practice cited by the indicator profiles (old code P14, 'Delay first cut') that has no equivalent in the current catalogue. Content to be validated by the IUCN team. Delaying the first cut of hay meadows, grass margins and mown inter-rows until after the main flowering and nesting period, and leaving uncut sections or rotating cutting dates, lets plants set seed and gives invertebrates, ground-nesting birds and small mammals time to complete key life stages.",
+    "approach_origins": "",
+    "block4_pressures": [
+      19,
+      27
+    ],
+    "block5_challenges": [
+      19,
+      21,
+      23,
+      25,
+      33
+    ],
+    "block6_services": [
+      27,
+      28,
+      30
+    ],
+    "hard_prerequisites": "Mown grassland, hay meadow, mown field margin or mown inter-row present.",
+    "primary_applicability": [
+      "Grassland",
+      "Pasture",
+      "Extensive Annual Cropland",
+      "Intensive Annual Cropland",
+      "Permanent Crops"
+    ],
+    "transformative_applicability": [],
+    "prescreen_question": null,
+    "applicable_scale": "Field",
+    "relevant_efgs": [
+      "T7.1",
+      "T7.2",
+      "T7.5"
+    ],
+    "implementation_constraints": "Later cutting lowers forage quality of the first cut; timing must be set for local flowering and nesting periods.",
+    "tape_mapping": "",
+    "field_observation_checklist": "1. Has the meadow, margin or inter-row been mown since the last visit? (Yes — note date / No)\n2. Was the first cut after the locally agreed date? (Yes / No / Unknown)\n3. Are uncut sections or refuges left at each cut? (Yes / No)",
+    "evidence_correct": "First cut after the agreed date. Flowering plants setting seed before cutting. Uncut sections or refuges visible after each cut.",
+    "evidence_non_implementation": "Whole area cut before or during the main flowering period. No uncut sections left."
   }
 ]

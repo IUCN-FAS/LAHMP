@@ -564,7 +564,7 @@
     "b1_practices_that_benefit": [
       "P02",
       "P08",
-      "P13",
+      "P21",
       "P17",
       "P26"
     ],
@@ -663,7 +663,7 @@
     "b1_practices_that_benefit": [
       "P04",
       "P02",
-      "P13"
+      "P21"
     ],
     "b2_practices_primarily_verified": [
       "P06",
@@ -760,7 +760,7 @@
     ],
     "b2_practices_primarily_verified": [
       "P01",
-      "P13"
+      "P21"
     ],
     "b2_expected_direction_of_change": "P01: Nest density increase detectable within 2–4 years of no-till adoption; functional group diversity increasing over 4–7 years; turf mound presence (where Lasius flavus [geo] is present) after 5–10 years of stable management is a particularly meaningful long-term verification signal. P13: Turf mound condition improving (mound height and extent increasing) within 2–3 years of appropriate stocking management; nest density increasing across the monitoring area within 3–5 years of reduced grazing pressure and improved rest periods.",
     "linkage_c_connected_groups": [
@@ -847,13 +847,13 @@
       "A01"
     ],
     "b1_practices_that_benefit": [
-      "P13",
-      "P11",
+      "P21",
+      "P16",
       "P12"
     ],
     "b2_practices_primarily_verified": [
-      "P11",
-      "P13"
+      "P16",
+      "P21"
     ],
     "b2_expected_direction_of_change": "P11: Dung beetle total abundance measurably increasing within 1–2 seasons of reduced ivermectin-family use (dependent on recolonisation from adjacent untreated populations); tunneller guild species appearing within 2–4 seasons; species richness recovery toward reference community within 3–7 years of consistent targeted antiparasitic management. P13: Tunneller guild species appearing in pitfall traps within 2–3 seasons of stocking rate reduction; nest chamber presence detectable in soil samples within 2–4 seasons; tunneller biomass (as proportion of total dung beetle catch) increasing progressively over 3–5 years of consistent rotational management.",
     "linkage_c_connected_groups": [
@@ -939,7 +939,7 @@
       "A06"
     ],
     "b1_practices_that_benefit": [
-      "P16",
+      "P30",
       "P02",
       "P08"
     ],
@@ -1030,13 +1030,13 @@
       "A02"
     ],
     "b1_practices_that_benefit": [
-      "P16",
-      "P14",
+      "P30",
+      "P44",
       "P02"
     ],
     "b2_practices_primarily_verified": [
       "P06",
-      "P16"
+      "P30"
     ],
     "b2_expected_direction_of_change": "P11: Spider activity-density (all species combined) measurably increasing within 1–2 seasons of insecticide cessation; wolf spider (Lycosidae) species appearing within 2–3 seasons; functional group diversity (web-builders and hunters both present) recovering within 2–4 seasons; full species richness recovery requires 3–5 years of consistent improved management combined with adjacent habitat quality. P16: Margin pitfall trap activity-density increasing within 1–2 seasons of cutting regime improvement; headland (crop-edge) activity-density increasing within 2–3 seasons as margin source population expands; species richness increasing over 3–5 years as diverse margin vegetation structure develops.",
     "linkage_c_connected_groups": [
@@ -1122,8 +1122,7 @@
     ],
     "b1_practices_that_benefit": [
       "P30",
-      "P14",
-      "P16"
+      "P44"
     ],
     "b2_practices_primarily_verified": [
       "P30",
@@ -1311,7 +1310,7 @@
     ],
     "b2_practices_primarily_verified": [
       "P30",
-      "P14"
+      "P44"
     ],
     "b2_expected_direction_of_change": "P23: Increase in hoverfly flower-visitor count at flowering strips within 1-2 seasons of establishment; guild shift toward aphidophagous species. P14: Increase in hoverfly abundance and morphotype richness at uncut field margin areas.",
     "linkage_c_connected_groups": [
@@ -1403,9 +1402,8 @@
       "P08"
     ],
     "b2_practices_primarily_verified": [
-      "P14",
-      "P30",
-      "P16"
+      "P44",
+      "P30"
     ],
     "b2_expected_direction_of_change": "P14: Generalist butterfly abundance (meadow brown, common whites, small tortoiseshell) measurably higher in the first season of delayed cutting; specialist species beginning to appear within 3–5 seasons as suitable larval host plant habitat develops under consistent management; total transect abundance index increasing progressively over 5 years. P23: Generalist butterfly forager abundance increasing from baseline within 1–2 seasons of flower establishment; host-plant specialist species appearing within 3–7 seasons as host plant populations establish and larval populations build; species richness increase correlates with host plant diversity in the seed mix — this is a practice-specific verification with high interpretability. P16: Generalist species abundance increasing within 1–2 seasons of buffer strip establishment where some floral resource is present; specialist species appearing within 4–7 seasons as strip habitat matures; species richness approaching reference community (semi-natural grassland equivalents) within 7–10 years of consistent management.",
     "linkage_c_connected_groups": [
@@ -1490,13 +1488,13 @@
       "A09"
     ],
     "b1_practices_that_benefit": [
-      "P13",
+      "P21",
       "P02",
-      "P16"
+      "P30"
     ],
     "b2_practices_primarily_verified": [
-      "P14",
-      "P13"
+      "P44",
+      "P21"
     ],
     "b2_expected_direction_of_change": "P14: Acoustic activity detectable at monitoring visits within the first season of delayed cutting where populations are present; total species count by acoustic detection increasing within 1–3 seasons of consistent improved management; specialist species appearing after 3–7 years of sustained management improvement combined with connectivity to source populations. P13: Total acoustic species count increasing within 2–4 seasons of rotational grazing adoption; specialist grasshopper species (Chorthippus parallelus, Stenobothrus lineatus [geo]) appearing within 3–7 years in landscapes with source populations within dispersal range.",
     "linkage_c_connected_groups": [
@@ -1581,13 +1579,13 @@
       "A15"
     ],
     "b1_practices_that_benefit": [
-      "P16",
-      "P13",
+      "P33",
+      "P18",
       "P17"
     ],
     "b2_practices_primarily_verified": [
-      "P16",
-      "P13"
+      "P33",
+      "P18"
     ],
     "b2_expected_direction_of_change": "P16: BMWP score increasing within 2–3 seasons of buffer strip establishment and measurably improving A16 (turbidity) and A17 (nitrate); EPT family richness increasing within 3–5 seasons of consistent water quality improvement; ASPT improvement from <4 toward >6 over 3–7 years of sustained buffer strip and catchment management. P13: Gammaridae (freshwater shrimps) present in kick samples within 1–2 seasons of livestock exclusion where upstream source populations exist; BMWP score increasing within 2–3 seasons; EPT families appearing within 3–5 seasons as water quality stabilises and gravel habitat sediment clears.",
     "linkage_c_connected_groups": [
@@ -1670,13 +1668,13 @@
       "A15"
     ],
     "b1_practices_that_benefit": [
-      "P19",
+      "P18",
       "P17",
-      "P16"
+      "P33"
     ],
     "b2_practices_primarily_verified": [
-      "P13",
-      "P16"
+      "P18",
+      "P33"
     ],
     "b2_expected_direction_of_change": "P13: Electrofishing or eDNA detection of juvenile (0+ age class) salmonids within 3–5 seasons of livestock exclusion and riparian recovery where adult source population is available; EFI+ or equivalent score improving progressively over 5–10 years; pollution-tolerant:sensitive species ratio improving from Year 3 onward as water quality improves cumulatively. P16: Guild ratio improving (proportion of pollution-sensitive species increasing) within 3–7 seasons of buffer strip establishment; EFI+ or equivalent score improving measurably over 5–10 seasons of consistent buffer management; salmonid juvenile cohorts appearing within 5 years where breeding adults are present and spawning gravel has recovered.",
     "linkage_c_connected_groups": [
@@ -1763,12 +1761,12 @@
     "b1_practices_that_benefit": [
       "P08",
       "P06",
-      "P16",
-      "P19"
+      "P30",
+      "P31"
     ],
     "b2_practices_primarily_verified": [
       "P06",
-      "P19"
+      "P31"
     ],
     "b2_expected_direction_of_change": "P11: Increase in bat activity passes per minute at hedgerow transects within 2-4 seasons of hedgerow restoration; pipistrelles show fastest response. P19: Increase in bat roost availability and emergence counts following mature tree establishment.",
     "linkage_c_connected_groups": [
@@ -1856,11 +1854,11 @@
     "b1_practices_that_benefit": [
       "P08",
       "P06",
-      "P16"
+      "P30"
     ],
     "b2_practices_primarily_verified": [
       "P06",
-      "P14"
+      "P44"
     ],
     "b2_expected_direction_of_change": "P11: Grey partridge brood size increasing from <3 to >4 chicks per pair [~] within 2–3 breeding seasons of conservation headland establishment; territory count of insectivorous specialists increasing within 3–5 seasons; chick food invertebrate community quality improvement (cross-reference Profiles 10, 11, 14) within 1–2 seasons as the enabling abiotic change. P14: Territory count or nest success measurably higher in delayed-cut sections within the first breeding season of practice change; ground-nesting species (skylark, yellowhammer, lapwing) most responsive; further species accumulation over 3–5 seasons as populations build.",
     "linkage_c_connected_groups": [
@@ -1944,11 +1942,10 @@
     ],
     "b1_practices_that_benefit": [
       "P17",
-      "P13",
-      "P19"
+      "P18"
     ],
     "b2_practices_primarily_verified": [
-      "P13",
+      "P18",
       "P17"
     ],
     "b2_expected_direction_of_change": "P13: Common frog egg mass count increasing within 2–3 seasons of livestock exclusion where adult source population is present within the pond; spawn string count (common toad) stable or increasing within 3–5 seasons; metamorph count detectable in late summer within 2 seasons of improved breeding conditions. P17: First common frog spawn detected within 1–2 springs of pond establishment where source populations within 2km; spawn count increasing progressively over 3–7 seasons as local population builds; common toad populations slower to colonise — confirm establishment within 5–10 seasons.",
@@ -2035,11 +2032,11 @@
     ],
     "b1_practices_that_benefit": [
       "P06",
-      "P14",
-      "P16"
+      "P44",
+      "P30"
     ],
     "b2_practices_primarily_verified": [
-      "P14",
+      "P44",
       "P06"
     ],
     "b2_expected_direction_of_change": "P14: Increase in hedgehog detection rate in track tubes along uncut field margins within 2-4 seasons; corridor colonisation detectable within 1 season. P11: Increase in hedgehog footprint density adjacent to restored hedgerows.",
@@ -2124,12 +2121,12 @@
       "A01"
     ],
     "b1_practices_that_benefit": [
-      "P14",
+      "P44",
       "P17",
-      "P19"
+      "P32"
     ],
     "b2_practices_primarily_verified": [
-      "P14"
+      "P44"
     ],
     "b2_expected_direction_of_change": "P14: Increase in lizard refugia occupancy rate at uncut field margin artificial refugia within 1-2 seasons; maximum count index increases detectable in Year 1.",
     "linkage_c_connected_groups": [
@@ -2216,7 +2213,7 @@
     "b1_practices_that_benefit": [
       "P17",
       "P04",
-      "P19"
+      "P32"
     ],
     "b2_practices_primarily_verified": [
       "P17"
@@ -2305,12 +2302,12 @@
     ],
     "b1_practices_that_benefit": [
       "P06",
-      "P16",
-      "P14"
+      "P33",
+      "P44"
     ],
     "b2_practices_primarily_verified": [
       "P06",
-      "P16"
+      "P33"
     ],
     "b2_expected_direction_of_change": "P11: Camera trap weasel and stoat detection rate increasing within 2–4 seasons of rodenticide cessation in farm buildings and field areas; mustelid species richness increasing progressively as prey communities recover; otter spraint occupancy improvement within 5–10 seasons where water quality is concurrently improving. P16: First otter spraint detection at restored riparian monitoring points within 3–7 seasons of buffer strip establishment where otter source populations exist within the catchment; spraint site density increasing over 5–10 seasons as territory becomes established; breeding evidence (spraint with fish otolith remains near suitable bank holt sites) within 7–15 seasons of sustained management improvement.",
     "linkage_c_connected_groups": [
@@ -2395,12 +2392,12 @@
       "A09"
     ],
     "b1_practices_that_benefit": [
-      "P14",
+      "P44",
       "P06",
-      "P19"
+      "P32"
     ],
     "b2_practices_primarily_verified": [
-      "P14",
+      "P44",
       "P06"
     ],
     "b2_expected_direction_of_change": "P14: Barn owl nest box inspection revealing occupation within 2–3 seasons of rough grassland restoration adjacent to nest box site; breeding attempt confirmed within 3–5 seasons; brood size increasing over 5–7 seasons as rough grassland quality and extent improve progressively. P11: Brood size measurably higher at nest boxes in monitored areas within 2–4 seasons of rodenticide cessation in farm buildings and fields; adult survival rate improvement detectable from colour-ring or wing-tag resighting within 3–5 seasons; pellet analysis showing dietary diversity maintained (no shift toward species unaffected by rodenticides).",
@@ -2580,12 +2577,11 @@
     "b1_practices_that_benefit": [
       "P02",
       "P26",
-      "P16",
       "P30"
     ],
     "b2_practices_primarily_verified": [
-      "P13",
-      "P14",
+      "P21",
+      "P44",
       "P05",
       "P30"
     ],
@@ -2677,12 +2673,11 @@
     ],
     "b1_practices_that_benefit": [
       "P30",
-      "P06",
-      "P16"
+      "P06"
     ],
     "b2_practices_primarily_verified": [
-      "P14",
-      "P16",
+      "P44",
+      "P30",
       "P06"
     ],
     "b2_expected_direction_of_change": "P14: Flowering forb cover detectable and measurably higher within the first season of delayed cutting (first cut deferred to July or later in temperate Europe [~] [geo]); species richness increase over 2–4 seasons as delayed cutting allows seed set and seed bank replenishment. P16: Vegetative cover establishment within 1 growing season of buffer strip seeding or natural establishment; forb species richness increasing from baseline (near zero) to monitoring-relevant levels within 2–4 seasons; structural diversity (tussock, varied height) developing within 3–5 years of undisturbed management. P11: Species richness increase detectable within 1–2 seasons of herbicide cessation; flowering forb presence confirms management change within one growing season; full community recovery from seed bank requires 3–7 years of consistent no-spray management.",
@@ -2772,13 +2767,11 @@
       "A05"
     ],
     "b1_practices_that_benefit": [
-      "P16",
-      "P19",
+      "P30",
       "P31"
     ],
     "b2_practices_primarily_verified": [
-      "P31",
-      "P19"
+      "P31"
     ],
     "b2_expected_direction_of_change": "P20: Canopy height increases measurably within 1–3 years of cutting frequency reduction; gap frequency declines within 3–5 years as woody growth closes existing gaps; vertical layer count increases within 5–7 years as shrub layer consolidates and tree layer emerges from retained standards. P19: Planted species establishment confirmed within 1 season; planted species contributing to canopy continuity within 5–10 years; species richness increase from planted stock detectable within 3–5 years as planted shrubs reach recognisable flowering form.",
     "linkage_c_connected_groups": [
@@ -2871,15 +2864,14 @@
       "A07"
     ],
     "b1_practices_that_benefit": [
-      "P16",
+      "P33",
       "P17",
-      "P13",
-      "P19"
+      "P18"
     ],
     "b2_practices_primarily_verified": [
-      "P16",
+      "P33",
       "P05",
-      "P13"
+      "P18"
     ],
     "b2_expected_direction_of_change": "P16: Nitrophilous species cover declines measurably within 1–2 seasons of buffer establishment and fencing; forb and sedge diversity increases within 2–4 seasons; riparian buffer canopy cover increases within 5–10 years of tree/shrub planting establishment. P05: Submerged plant species richness increases progressively within 2–5 years of measurable water nitrate decline (confirmed by A17 abiotic precursor); Ranunculus and Callitriche presence at monitoring points is the most interpretable species-level positive indicator. P13: Riparian buffer zone vegetation cover increases within 1–2 seasons of livestock exclusion; bank erosion features (visible undercutting) stabilise within 2–4 seasons; canopy continuity (if riparian trees present) increases measurably within 3–5 years.",
     "linkage_c_connected_groups": [
@@ -2964,7 +2956,7 @@
       "A02"
     ],
     "b1_practices_that_benefit": [
-      "P13",
+      "P21",
       "P02"
     ],
     "b2_practices_primarily_verified": [
@@ -3056,13 +3048,13 @@
       "A07"
     ],
     "b1_practices_that_benefit": [
-      "P13",
-      "P16",
+      "P21",
+      "P30",
       "P02"
     ],
     "b2_practices_primarily_verified": [
       "P26",
-      "P19"
+      "P29"
     ],
     "b2_expected_direction_of_change": "P10: Crown cover % increase measurable within 5–10 years of tree establishment in agroforestry systems; individual tree crown diameter increase of 0.3–0.8m per year [~] is the expected growth rate in temperate silvo-pastoral conditions. P19: Planted tree survival rate (% of planted individuals alive and in growth) confirmed within 1–3 seasons; crown cover contribution from planted stock measurable within 5–10 years; veteran tree feature development requires decades — not a short-term verification metric.",
     "linkage_c_connected_groups": [
@@ -3150,14 +3142,14 @@
       "A07"
     ],
     "b1_practices_that_benefit": [
-      "P16",
-      "P13",
+      "P30",
+      "P21",
       "P02"
     ],
     "b2_practices_primarily_verified": [
-      "P19",
+      "P29",
       "P31",
-      "P13"
+      "P21"
     ],
     "b2_expected_direction_of_change": "P19: Planted individuals surviving in <50cm class within 1 season; 50cm–2m class within 2–4 years for fast-growing species; >2m class within 5–10 years. Natural regeneration from planted seed sources appearing within 3–7 years as planted individuals reach reproductive maturity. P20: Natural regeneration in margin zones adjacent to managed hedgerows appears within 1–3 seasons of reduced cutting and livestock exclusion from the margin zone; species diversity of regeneration increases over 3–7 years as different hedgerow species reach reproductive maturity and disperse seed. P13: <50cm height class density detectable within 1–2 seasons of grazing exclusion or significant pressure reduction; 50cm–2m class appears within 2–5 years where palatable species predominate; height class diversity (all three classes present) requires 5–10 years of sustained management change.",
     "linkage_c_connected_groups": [
@@ -3325,7 +3317,7 @@
     ],
     "b2_practices_primarily_verified": [
       "P05",
-      "P14",
+      "P44",
       "P06"
     ],
     "b2_expected_direction_of_change": "P21: Forb cover detectable within 1–2 seasons of nitrogen input cessation; species richness increases progressively over 2–5 years where seed bank is intact; legume cover (clover, vetch) typically appears within 1–3 seasons as nitrogen-competitive advantage of grasses diminishes. P14: Flowering forb cover in inter-row strip detectable and measurably higher within the first season of delayed mowing; number of flowering species at crop bloom timing increases within 1–2 seasons; pollinator visits to understory flowers increase proportionally. P11: Vegetation cover in inter-row increases from baseline (near zero or sparse) to measurable cover within 1 growing season of herbicide cessation; first forb species appear within 1–2 seasons; species richness reaches monitoring threshold within 2–5 years depending on seed bank condition.",
@@ -3404,8 +3396,8 @@
     "b1_practices_that_benefit": [
       "P01",
       "P08",
-      "P13",
-      "P19"
+      "P21",
+      "P29"
     ],
     "b2_practices_primarily_verified": [
       "P08",
@@ -3481,14 +3473,13 @@
       "A16"
     ],
     "b1_practices_that_benefit": [
-      "P13",
-      "P16",
-      "P17",
-      "P19"
+      "P18",
+      "P33",
+      "P17"
     ],
     "b2_practices_primarily_verified": [
-      "P13",
-      "P16"
+      "P18",
+      "P33"
     ],
     "b2_expected_direction_of_change": "P13: Increase in basking population index and juvenile recruitment following riparian buffer strip establishment and reduced bank erosion. P16: Increase in CPUE and size-class diversity following wetland and water body management.",
     "linkage_c_connected_groups": null,
