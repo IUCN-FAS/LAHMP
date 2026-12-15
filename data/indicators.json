@@ -64,9 +64,9 @@
     "b1_practices_that_benefit": [
       "P02",
       "P08",
-      "P11",
+      "P06",
       "P17",
-      "P25"
+      "P03"
     ],
     "b2_practices_primarily_verified": [
       "P01",
@@ -168,7 +168,7 @@
     "b1_practices_that_benefit": [
       "P08",
       "P12",
-      "P10",
+      "P26",
       "P17"
     ],
     "b2_practices_primarily_verified": [
@@ -271,8 +271,8 @@
     "b1_practices_that_benefit": [
       "P02",
       "P08",
-      "P25",
-      "P10"
+      "P03",
+      "P26"
     ],
     "b2_practices_primarily_verified": [
       "P01",
@@ -367,7 +367,7 @@
     "b1_practices_that_benefit": [
       "P02",
       "P08",
-      "P25"
+      "P03"
     ],
     "b2_practices_primarily_verified": [
       "P01",
@@ -463,7 +463,7 @@
     "b1_practices_that_benefit": [
       "P02",
       "P12",
-      "P10"
+      "P26"
     ],
     "b2_practices_primarily_verified": [
       "P01",
@@ -566,7 +566,7 @@
       "P08",
       "P13",
       "P17",
-      "P10"
+      "P26"
     ],
     "b2_practices_primarily_verified": [
       "P01",
@@ -666,7 +666,7 @@
       "P13"
     ],
     "b2_practices_primarily_verified": [
-      "P11",
+      "P06",
       "P01"
     ],
     "b2_expected_direction_of_change": "P11: Non-target snail species richness increasing in field margins within 2–4 seasons of molluscicide reduction; decomposer guild recovery in soil fauna within 1–3 seasons; pest slug populations (Deroceras reticulatum, Arion species) may initially increase following molluscicide cessation — damage threshold monitoring recommended in arable systems to determine whether management adjustment is needed. P01: Total gastropod abundance (all guilds combined) increasing measurably within 1–2 seasons of tillage cessation; soil-dwelling guild specifically increases as egg survival improves; snail species richness in associated field margins increases over 3–5 years as surface conditions improve.",
@@ -756,7 +756,7 @@
     "b1_practices_that_benefit": [
       "P12",
       "P02",
-      "P20"
+      "P31"
     ],
     "b2_practices_primarily_verified": [
       "P01",
@@ -944,7 +944,7 @@
       "P08"
     ],
     "b2_practices_primarily_verified": [
-      "P11",
+      "P06",
       "P01"
     ],
     "b2_expected_direction_of_change": "P11: Total pitfall trap activity-density (individuals per trap per day) measurably increasing within 1–2 seasons of insecticide cessation; predatory large-bodied species (Pterostichus, Carabus) appearing within 2–3 seasons; brachypterous specialist species richness increasing over 3–5 years as specialist populations recolonise from adjacent source habitats. P01: Pitfall trap activity-density increasing in spring within 1–2 seasons of no-till adoption; larger-bodied Pterostichus species (requiring intact larval habitat) increasing in activity within 2–4 seasons; full specialist community recovery requires 5+ years of consistent no-till combined with field margin quality improvement.",
@@ -1035,7 +1035,7 @@
       "P02"
     ],
     "b2_practices_primarily_verified": [
-      "P11",
+      "P06",
       "P16"
     ],
     "b2_expected_direction_of_change": "P11: Spider activity-density (all species combined) measurably increasing within 1–2 seasons of insecticide cessation; wolf spider (Lycosidae) species appearing within 2–3 seasons; functional group diversity (web-builders and hunters both present) recovering within 2–4 seasons; full species richness recovery requires 3–5 years of consistent improved management combined with adjacent habitat quality. P16: Margin pitfall trap activity-density increasing within 1–2 seasons of cutting regime improvement; headland (crop-edge) activity-density increasing within 2–3 seasons as margin source population expands; species richness increasing over 3–5 years as diverse margin vegetation structure develops.",
@@ -1121,13 +1121,13 @@
       "A01"
     ],
     "b1_practices_that_benefit": [
-      "P23",
+      "P30",
       "P14",
       "P16"
     ],
     "b2_practices_primarily_verified": [
-      "P23",
-      "P11"
+      "P30",
+      "P06"
     ],
     "b2_expected_direction_of_change": "P23: Pan trap parasitoid abundance measurably higher in the first season of umbellifer flowering establishment compared to baseline; parasitism rate in adjacent crop aphid colonies increases within 2–3 seasons of consistent umbellifer habitat provision; parasitoid species richness in pan traps increases over 3–5 years as diverse floral resources sustain diverse community establishment. P11: Pan trap abundance increasing within 1–2 seasons of insecticide reduction where adequate floral resources are present; parasitism rate in crop host colonies increasing within 2–4 seasons; full community recovery (species richness approaching reference) requires 3–5 years of consistent insecticide-free management combined with adequate floral resource provision.",
     "linkage_c_connected_groups": [
@@ -1215,13 +1215,13 @@
       "A06"
     ],
     "b1_practices_that_benefit": [
-      "P23",
-      "P20",
+      "P30",
+      "P31",
       "P02"
     ],
     "b2_practices_primarily_verified": [
-      "P23",
-      "P11"
+      "P30",
+      "P06"
     ],
     "b2_expected_direction_of_change": "P23: Bumblebee and total bee visit rate measurably higher in the first flowering season of wildflower strip establishment compared to baseline; solitary bee species richness increasing over 2–4 seasons as diverse foraging resources sustain diverse forager communities; cleptoparasitic bee species appearing within 3–5 years as host bee community diversity reaches sufficient density. P11: Bumblebee colony indicators (worker abundance at wildflower strips) increasing within 1–2 seasons of neonicotinoid reduction; solitary bee nesting activity increasing over 2–4 seasons; total species richness recovery requires 3–7 years of consistent reduced-neonicotinoid management combined with adequate floral and nesting resource provision.",
     "linkage_c_connected_groups": [
@@ -1305,12 +1305,12 @@
       "A18"
     ],
     "b1_practices_that_benefit": [
-      "P23",
-      "P20",
-      "P11"
+      "P30",
+      "P31",
+      "P06"
     ],
     "b2_practices_primarily_verified": [
-      "P23",
+      "P30",
       "P14"
     ],
     "b2_expected_direction_of_change": "P23: Increase in hoverfly flower-visitor count at flowering strips within 1-2 seasons of establishment; guild shift toward aphidophagous species. P14: Increase in hoverfly abundance and morphotype richness at uncut field margin areas.",
@@ -1399,12 +1399,12 @@
     ],
     "b1_practices_that_benefit": [
       "P12",
-      "P10",
+      "P26",
       "P08"
     ],
     "b2_practices_primarily_verified": [
       "P14",
-      "P23",
+      "P30",
       "P16"
     ],
     "b2_expected_direction_of_change": "P14: Generalist butterfly abundance (meadow brown, common whites, small tortoiseshell) measurably higher in the first season of delayed cutting; specialist species beginning to appear within 3–5 seasons as suitable larval host plant habitat develops under consistent management; total transect abundance index increasing progressively over 5 years. P23: Generalist butterfly forager abundance increasing from baseline within 1–2 seasons of flower establishment; host-plant specialist species appearing within 3–7 seasons as host plant populations establish and larval populations build; species richness increase correlates with host plant diversity in the seed mix — this is a practice-specific verification with high interpretability. P16: Generalist species abundance increasing within 1–2 seasons of buffer strip establishment where some floral resource is present; specialist species appearing within 4–7 seasons as strip habitat matures; species richness approaching reference community (semi-natural grassland equivalents) within 7–10 years of consistent management.",
@@ -1762,12 +1762,12 @@
     ],
     "b1_practices_that_benefit": [
       "P08",
-      "P11",
+      "P06",
       "P16",
       "P19"
     ],
     "b2_practices_primarily_verified": [
-      "P11",
+      "P06",
       "P19"
     ],
     "b2_expected_direction_of_change": "P11: Increase in bat activity passes per minute at hedgerow transects within 2-4 seasons of hedgerow restoration; pipistrelles show fastest response. P19: Increase in bat roost availability and emergence counts following mature tree establishment.",
@@ -1855,11 +1855,11 @@
     ],
     "b1_practices_that_benefit": [
       "P08",
-      "P11",
+      "P06",
       "P16"
     ],
     "b2_practices_primarily_verified": [
-      "P11",
+      "P06",
       "P14"
     ],
     "b2_expected_direction_of_change": "P11: Grey partridge brood size increasing from <3 to >4 chicks per pair [~] within 2–3 breeding seasons of conservation headland establishment; territory count of insectivorous specialists increasing within 3–5 seasons; chick food invertebrate community quality improvement (cross-reference Profiles 10, 11, 14) within 1–2 seasons as the enabling abiotic change. P14: Territory count or nest success measurably higher in delayed-cut sections within the first breeding season of practice change; ground-nesting species (skylark, yellowhammer, lapwing) most responsive; further species accumulation over 3–5 seasons as populations build.",
@@ -2034,13 +2034,13 @@
       "A06"
     ],
     "b1_practices_that_benefit": [
-      "P11",
+      "P06",
       "P14",
       "P16"
     ],
     "b2_practices_primarily_verified": [
       "P14",
-      "P11"
+      "P06"
     ],
     "b2_expected_direction_of_change": "P14: Increase in hedgehog detection rate in track tubes along uncut field margins within 2-4 seasons; corridor colonisation detectable within 1 season. P11: Increase in hedgehog footprint density adjacent to restored hedgerows.",
     "linkage_c_connected_groups": [
@@ -2304,12 +2304,12 @@
       "A06"
     ],
     "b1_practices_that_benefit": [
-      "P11",
+      "P06",
       "P16",
       "P14"
     ],
     "b2_practices_primarily_verified": [
-      "P11",
+      "P06",
       "P16"
     ],
     "b2_expected_direction_of_change": "P11: Camera trap weasel and stoat detection rate increasing within 2–4 seasons of rodenticide cessation in farm buildings and field areas; mustelid species richness increasing progressively as prey communities recover; otter spraint occupancy improvement within 5–10 seasons where water quality is concurrently improving. P16: First otter spraint detection at restored riparian monitoring points within 3–7 seasons of buffer strip establishment where otter source populations exist within the catchment; spraint site density increasing over 5–10 seasons as territory becomes established; breeding evidence (spraint with fish otolith remains near suitable bank holt sites) within 7–15 seasons of sustained management improvement.",
@@ -2396,12 +2396,12 @@
     ],
     "b1_practices_that_benefit": [
       "P14",
-      "P11",
+      "P06",
       "P19"
     ],
     "b2_practices_primarily_verified": [
       "P14",
-      "P11"
+      "P06"
     ],
     "b2_expected_direction_of_change": "P14: Barn owl nest box inspection revealing occupation within 2–3 seasons of rough grassland restoration adjacent to nest box site; breeding attempt confirmed within 3–5 seasons; brood size increasing over 5–7 seasons as rough grassland quality and extent improve progressively. P11: Brood size measurably higher at nest boxes in monitored areas within 2–4 seasons of rodenticide cessation in farm buildings and fields; adult survival rate improvement detectable from colour-ring or wing-tag resighting within 3–5 seasons; pellet analysis showing dietary diversity maintained (no shift toward species unaffected by rodenticides).",
     "linkage_c_connected_groups": [
@@ -2489,8 +2489,8 @@
       "P02"
     ],
     "b2_practices_primarily_verified": [
-      "P11",
-      "P21"
+      "P06",
+      "P05"
     ],
     "b2_expected_direction_of_change": "P11: Species richness increase detectable within the first growing season of herbicide reduction in the crop headland; new species appearing from surviving seed bank within 1–2 seasons; archaeophyte species appear within 3–7 years where local seed bank populations survive, or not at all where seed bank is depleted. P21: Cover of dominant nitrophilous weed species (Galium aparine particularly) declines progressively over 2–4 growing seasons of N reduction; species richness increases concurrently as competitive release allows suppressed species to establish from the seed bank.",
     "linkage_c_connected_groups": [
@@ -2579,15 +2579,15 @@
     ],
     "b1_practices_that_benefit": [
       "P02",
-      "P10",
+      "P26",
       "P16",
-      "P23"
+      "P30"
     ],
     "b2_practices_primarily_verified": [
       "P13",
       "P14",
-      "P21",
-      "P23"
+      "P05",
+      "P30"
     ],
     "b2_expected_direction_of_change": "P13: Forb presence and cover increase progressively over 2–5 years under managed grazing; competitive dominant grass cover density decreases; indicator species for moderate disturbance (Plantago lanceolata, Trifolium repens) appear within 1–2 seasons. P14: Flowering forb frequency and number of seed-setting forb species increase within 2–3 seasons of delayed cutting; forb cover increases progressively over 5–10 years in degraded swards where seed bank is intact. P21: Dominant grass cover density declines progressively over 3–7 years as available nitrogen falls below competitive dominance threshold; forb species richness per quadrat increases; legume cover (Trifolium, Lotus) measurable within 1–3 seasons as competitive advantage of grasses reduces (Mountford et al. 1993). P23: Seeded species presence detectable within 1–2 seasons of seeding in suitable soil conditions; persistence over 3+ seasons confirms soil conditions have shifted below the nitrogen threshold for competitive exclusion.",
     "linkage_c_connected_groups": [
@@ -2676,14 +2676,14 @@
       "A01"
     ],
     "b1_practices_that_benefit": [
-      "P23",
-      "P11",
+      "P30",
+      "P06",
       "P16"
     ],
     "b2_practices_primarily_verified": [
       "P14",
       "P16",
-      "P11"
+      "P06"
     ],
     "b2_expected_direction_of_change": "P14: Flowering forb cover detectable and measurably higher within the first season of delayed cutting (first cut deferred to July or later in temperate Europe [~] [geo]); species richness increase over 2–4 seasons as delayed cutting allows seed set and seed bank replenishment. P16: Vegetative cover establishment within 1 growing season of buffer strip seeding or natural establishment; forb species richness increasing from baseline (near zero) to monitoring-relevant levels within 2–4 seasons; structural diversity (tussock, varied height) developing within 3–5 years of undisturbed management. P11: Species richness increase detectable within 1–2 seasons of herbicide cessation; flowering forb presence confirms management change within one growing season; full community recovery from seed bank requires 3–7 years of consistent no-spray management.",
     "linkage_c_connected_groups": [
@@ -2774,10 +2774,10 @@
     "b1_practices_that_benefit": [
       "P16",
       "P19",
-      "P20"
+      "P31"
     ],
     "b2_practices_primarily_verified": [
-      "P20",
+      "P31",
       "P19"
     ],
     "b2_expected_direction_of_change": "P20: Canopy height increases measurably within 1–3 years of cutting frequency reduction; gap frequency declines within 3–5 years as woody growth closes existing gaps; vertical layer count increases within 5–7 years as shrub layer consolidates and tree layer emerges from retained standards. P19: Planted species establishment confirmed within 1 season; planted species contributing to canopy continuity within 5–10 years; species richness increase from planted stock detectable within 3–5 years as planted shrubs reach recognisable flowering form.",
@@ -3061,7 +3061,7 @@
       "P02"
     ],
     "b2_practices_primarily_verified": [
-      "P10",
+      "P26",
       "P19"
     ],
     "b2_expected_direction_of_change": "P10: Crown cover % increase measurable within 5–10 years of tree establishment in agroforestry systems; individual tree crown diameter increase of 0.3–0.8m per year [~] is the expected growth rate in temperate silvo-pastoral conditions. P19: Planted tree survival rate (% of planted individuals alive and in growth) confirmed within 1–3 seasons; crown cover contribution from planted stock measurable within 5–10 years; veteran tree feature development requires decades — not a short-term verification metric.",
@@ -3156,7 +3156,7 @@
     ],
     "b2_practices_primarily_verified": [
       "P19",
-      "P20",
+      "P31",
       "P13"
     ],
     "b2_expected_direction_of_change": "P19: Planted individuals surviving in <50cm class within 1 season; 50cm–2m class within 2–4 years for fast-growing species; >2m class within 5–10 years. Natural regeneration from planted seed sources appearing within 3–7 years as planted individuals reach reproductive maturity. P20: Natural regeneration in margin zones adjacent to managed hedgerows appears within 1–3 seasons of reduced cutting and livestock exclusion from the margin zone; species diversity of regeneration increases over 3–7 years as different hedgerow species reach reproductive maturity and disperse seed. P13: <50cm height class density detectable within 1–2 seasons of grazing exclusion or significant pressure reduction; 50cm–2m class appears within 2–5 years where palatable species predominate; height class diversity (all three classes present) requires 5–10 years of sustained management change.",
@@ -3319,14 +3319,14 @@
       "A06"
     ],
     "b1_practices_that_benefit": [
-      "P23",
-      "P11",
+      "P30",
+      "P06",
       "P12"
     ],
     "b2_practices_primarily_verified": [
-      "P21",
+      "P05",
       "P14",
-      "P11"
+      "P06"
     ],
     "b2_expected_direction_of_change": "P21: Forb cover detectable within 1–2 seasons of nitrogen input cessation; species richness increases progressively over 2–5 years where seed bank is intact; legume cover (clover, vetch) typically appears within 1–3 seasons as nitrogen-competitive advantage of grasses diminishes. P14: Flowering forb cover in inter-row strip detectable and measurably higher within the first season of delayed mowing; number of flowering species at crop bloom timing increases within 1–2 seasons; pollinator visits to understory flowers increase proportionally. P11: Vegetation cover in inter-row increases from baseline (near zero or sparse) to measurable cover within 1 growing season of herbicide cessation; first forb species appear within 1–2 seasons; species richness reaches monitoring threshold within 2–5 years depending on seed bank condition.",
     "linkage_c_connected_groups": [
