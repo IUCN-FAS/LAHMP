@@ -52,25 +52,26 @@ const PRESCREEN_ANSWERS = [
 
 // Area weighting: keywords that must appear in a land_use_composition category name
 // for that pressure to be relevant to that land parcel. null = landscape-wide (no weighting).
+// Keywords are matched against the Block 2 land-use labels (lower case, any dash).
 const PRESSURE_LAND_USE_KEYWORDS = {
-  1:  ['cropland','agroforestry','plantation'],   // Intensive tillage
-  2:  ['cropland','agroforestry','plantation'],   // Soil compaction
-  3:  ['cropland','agroforestry'],                // Excessive synthetic fertilizer
-  4:  ['cropland','agroforestry'],                // Excessive insecticides
-  5:  ['cropland','agroforestry'],                // Excessive herbicide
-  6:  ['cropland','agroforestry'],                // Excessive fungicide
-  7:  ['cropland','agroforestry'],                // Excessive nematicide
-  8:  ['cropland','agroforestry'],                // Excessive rodenticide
-  9:  ['cropland','agroforestry'],                // Excessive molluscicide
-  10: ['cropland','agroforestry'],                // Soil fumigation
-  11: ['cropland','agroforestry'],                // Excessive manure
+  1:  ['cropland','crop','perennial','agroforestry','plantation','rice','paddies'],   // Intensive tillage
+  2:  ['cropland','crop','perennial','agroforestry','plantation','rice','paddies'],   // Soil compaction
+  3:  ['cropland','crop','perennial','agroforestry','rice','paddies'],                // Excessive synthetic fertilizer
+  4:  ['cropland','crop','perennial','agroforestry','rice','paddies'],                // Excessive insecticides
+  5:  ['cropland','crop','perennial','agroforestry','rice','paddies'],                // Excessive herbicide
+  6:  ['cropland','crop','perennial','agroforestry','rice','paddies'],                // Excessive fungicide
+  7:  ['cropland','crop','perennial','agroforestry','rice','paddies'],                // Excessive nematicide
+  8:  ['cropland','crop','perennial','agroforestry','rice','paddies'],                // Excessive rodenticide
+  9:  ['cropland','crop','perennial','agroforestry','rice','paddies'],                // Excessive molluscicide
+  10: ['cropland','crop','perennial','agroforestry','rice','paddies'],                // Soil fumigation
+  11: ['cropland','crop','perennial','agroforestry','rice','paddies'],                // Excessive manure
   12: ['irrigated','wetland','paddy','flooded'],  // Excessive irrigation
-  13: ['cropland','agroforestry'],                // Monoculture
-  14: ['cropland','agroforestry'],                // Removal of crop residues
+  13: ['cropland','crop','perennial','agroforestry','rice','paddies'],                // Monoculture
+  14: ['cropland','crop','perennial','agroforestry','rice','paddies'],                // Removal of crop residues
   15: null,                                       // Unsustainable water abstraction — landscape-wide
   16: ['irrigated','wetland','paddy','flooded'],  // Drainage/irrigation modification
   17: null,                                       // Water pollution — landscape-wide
-  18: ['grassland','pasture','rangeland','mixed crop-livestock'], // Overgrazing
+  18: ['grassland','pasture','rangeland','livestock','silvopastoral'], // Overgrazing
   19: ['grassland','shrubland','forest','natural','semi-natural'],// Removal of non-crop vegetation
   20: ['forest','shrubland','plantation','woodland','grassland'], // Overextraction of wood
   21: null,                                       // Invasive species — landscape-wide
@@ -246,7 +247,7 @@ function pressureAreaFraction(pressureId, landUseComposition) {
   const total = landUseComposition.reduce((s, e) => s + (e.area_pct || 0), 0);
   if (!total) return 1;
   const relevant = landUseComposition
-    .filter(e => keywords.some(kw => (e.category || '').toLowerCase().includes(kw)))
+    .filter(e => keywords.some(kw => (e.category || '').toLowerCase().replace(/[\u2013\u2014]/g, '-').includes(kw)))
     .reduce((s, e) => s + (e.area_pct || 0), 0);
   return relevant / total;
 }
@@ -267,6 +268,51 @@ function equipmentTextToIds(text) {
   if (/spectrophotometer|colorimeter/.test(t)) ids.push(11);
   if (/gc.ms|external.*analytic.*lab|contract.*lab|specialist.*lab/.test(t)) ids.push(12);
   return ids;
+}
+
+// ── Landscape context signals (Step 1) used by prerequisite rules ──────────
+// Each returns true / false, or null when Step 1 holds no information on it
+// (an unverifiable prerequisite never excludes anything).
+function landscapeContext(step1) {
+  const lu   = (step1.land_uses || []).map(l => l.toLowerCase()).join(' | ');
+  const ipcc = (step1.ipcc_land_use_categories || []).map(l => l.toLowerCase()).join(' | ');
+  const soil = (step1.soil_types || []).map(l => l.toLowerCase()).join(' | ');
+  const efg  = (step1.efg_codes || []);
+  const hasLU = !!lu || !!ipcc;
+  const present = id => (step1.pressures || []).some(p => p.id === id && p.status && p.status !== 'not_relevant');
+  const confirmed = id => (step1.challenges || []).some(c => c.id === id && c.confirmed);
+  const any = re => re.test(lu) || re.test(ipcc);
+  return {
+    cropping:    hasLU ? any(/crop|rice|paddy|perennial|orchard|agroforest/) : null,
+    livestock:   (step1.livestock || []).length > 0 ? true
+                 : hasLU ? any(/livestock|pasture|rangeland|silvopast/) : null,
+    grazingLand: hasLU ? any(/pasture|rangeland|grassland|savanna|shrub-steppe|silvopast/) : null,
+    water:       hasLU ? any(/wetland|waterbod|rice|paddy|aquaculture|fishpond/) : null,
+    irrigation:  any(/irrigat|rice|paddy/) || present(12) || present(16) ? true : (hasLU ? false : null),
+    arid:        efg.some(c => /^T5\./.test(c)) || /arid|halomorphic/.test(soil) ? true : null,
+    mown:        hasLU ? any(/grass|pasture|meadow|crop|perennial|orchard|savanna/) : null,
+    contamination: present(25) || present(26) || confirmed(8),
+    degraded:    present(22) || [1,2,3,4,5,6,7,8].some(confirmed),
+  };
+}
+
+// Practice (Step 2) and abiotic indicator (Step 4) prerequisites. Only the requirement
+// part of the text is read. Unrecognised or unverifiable text → true (keep).
+function contextPrerequisiteMet(text, step1) {
+  if (!text || /^\s*none\b/i.test(text)) return true;
+  const t = text.toLowerCase().split('not applicable')[0];
+  const c = landscapeContext(step1);
+  const ok = v => v !== false;   // null (unknown) keeps the item
+  if (/contaminat|pressure 25|pollution\) confirmed/.test(t)) return c.contamination;
+  if (/irrigat/.test(t) && /arid/.test(t)) return ok(c.irrigation) || c.arid === true;
+  if (/irrigation infrastructure/.test(t)) return ok(c.irrigation);
+  if (/watercourse|ditch|riparian|pond|water body/.test(t)) return ok(c.water);
+  if (/livestock present/.test(t)) return ok(c.livestock);
+  if (/grazing land/.test(t)) return ok(c.grazingLand);
+  if (/cropping system present/.test(t)) return ok(c.cropping);
+  if (/degraded land present/.test(t)) return c.degraded;
+  if (/mown grassland|hay meadow|mown field margin/.test(t)) return ok(c.mown);
+  return true; // slope, rainfall, history, organic waste access: no Step 1 input to check
 }
 
 // Hard prerequisite check — true if step1 context satisfies the indicator's prerequisite.
@@ -294,7 +340,7 @@ function hardPrerequisiteMet(text, step1, step2) {
   if (/hedgerow|woody boundary|tree line|shelter belt/.test(t)) {
     const pcodes = (step2?.selected_practices || []).map(p => p.p_code);
     return /agroforest|hedgerow|woodland|orchard|plantation/.test(lu)
-      || pcodes.some(p => ['P19','P20','P21','P22','P23'].includes(p));
+      || pcodes.some(p => ['P28','P31'].includes(p));   // windbreaks/shelterbelts, hedgerows
   }
   if (/livestock.*dung|dung.*livestock|vertebrate.*dung/.test(t))
     return (step1.livestock || []).length > 0 || /livestock|pasture|mixed.*livestock|grazing/.test(lu);
@@ -385,13 +431,41 @@ function scorePractice(practice, step1) {
   return { total, pressurePts, challengePts, servicePts };
 }
 
+// Pre-screen display logic, Step 2 Developer Specification §3.1–3.4.
+// Returns 'standard' | 'transformative' | 'hidden'.
+const PRESCREEN_KEYS = { Q1: 'q1_trees', Q2: 'q2_livestock', Q3: 'q3_set_aside', Q4: 'q4_inputs' };
+function prescreenTier(p, prescreen, step1) {
+  const q = (p.prescreen_question || '').toUpperCase();
+  if (!PRESCREEN_KEYS[q]) return 'standard';
+  const a = prescreen[PRESCREEN_KEYS[q]] || 'not_currently';
+  const code = p.p_code;
+  const hasLivestock = (step1.livestock || []).length > 0;
+  if (q === 'Q1') return a === 'open' ? 'standard' : a === 'open_conditionally' ? 'transformative' : 'hidden';
+  if (q === 'Q2') {
+    const existingOps = ['P16','P21','P22','P24','P25','P42'];
+    if (a === 'open') return code === 'P23' ? 'transformative' : 'standard';
+    if (a === 'open_conditionally') return existingOps.includes(code) ? 'standard' : 'transformative';
+    return existingOps.includes(code) && hasLivestock ? 'standard' : 'hidden';
+  }
+  if (q === 'Q3') {
+    if (code === 'P33') return 'standard';               // no set-aside needed
+    if (a === 'open') return 'standard';
+    if (a === 'open_conditionally') return code === 'P30' ? 'standard' : 'transformative';
+    return code === 'P30' ? 'transformative' : 'hidden';
+  }
+  // Q4 — input reduction
+  if (a === 'open') return 'standard';
+  if (a === 'open_conditionally') return code === 'P39' ? 'transformative' : 'standard';
+  if (code === 'P01') return 'standard';
+  if (code === 'P05' || code === 'P06') return 'transformative';
+  return 'hidden';
+}
+
 function getEligiblePractices() {
   const step1   = window.assessment.step1;
   const prescreen = window.assessment.step2.prescreen;
   const userLandUses = (step1.land_uses || []).map(l => l.toLowerCase());
   const userEFGs     = step1.efg_codes || [];
-
-  const PRESCREEN_QMAP = { q1: 'q1_trees', q2: 'q2_livestock', q3: 'q3_set_aside', q4: 'q4_inputs' };
 
   return practicesData.map(p => {
     // EFG filter
@@ -413,14 +487,10 @@ function getEligiblePractices() {
         if (allApp.length && !overlap) return null;
       }
     }
-    // Tier / pre-screen
-    let tier = 'standard';
-    if (p.prescreen_question) {
-      const key = PRESCREEN_QMAP[p.prescreen_question.toLowerCase()];
-      const answer = prescreen[key];
-      if (answer === 'not_currently') return null;
-      if (answer === 'open' || answer === 'open_conditionally') tier = 'transformative';
-    }
+    // Hard prerequisites (Practice Matrix col. 9)
+    if (!contextPrerequisiteMet(p.hard_prerequisites, step1)) return null;
+    // Tier / pre-screen (Step 2 spec §3). 'hidden' practices stay listable on request.
+    const tier = prescreenTier(p, prescreen, step1);
     const scoreObj = scorePractice(p, step1);
     return { ...p, score: scoreObj.total, scoreBreakdown: scoreObj, tier };
   }).filter(Boolean);
@@ -813,6 +883,7 @@ function runStep4Algorithm() {
   const availableEq = cap.equipment_ids || [];
   const selected_abiotic = abioticData
     .filter(a => a.universal_baseline || (a.linked_practices || []).some(p => selectedPCodes.includes(p)))
+    .filter(a => contextPrerequisiteMet(a.hard_prerequisite_land_use, step1))
     .map(a => {
       const reqEq  = a.equipment_required || [];
       const missing = reqEq.filter(id => !availableEq.includes(id));
@@ -2018,7 +2089,9 @@ function renderPrescreen() {
 }
 
 function renderPracticeRecommendations() {
-  const eligible = getEligiblePractices();
+  const allEligible = getEligiblePractices();
+  const eligible = allEligible.filter(p => p.tier !== 'hidden');
+  const hiddenByPrescreen = allEligible.filter(p => p.tier === 'hidden');
   const step2    = window.assessment.step2;
   const step1    = window.assessment.step1;
   const selectedPCodes = (step2.selected_practices || []).map(p => p.p_code);
@@ -2042,19 +2115,22 @@ function renderPracticeRecommendations() {
   };
 
   // Group by theme, sort by score desc
-  const themes = {};
-  for (const p of eligible) {
-    if (!themes[p.theme]) themes[p.theme] = [];
-    themes[p.theme].push(p);
-  }
-  Object.values(themes).forEach(arr => arr.sort((a,b) => b.score - a.score || a.name.localeCompare(b.name)));
+  const groupByTheme = list => {
+    const themes = {};
+    for (const p of list) {
+      if (!themes[p.theme]) themes[p.theme] = [];
+      themes[p.theme].push(p);
+    }
+    Object.values(themes).forEach(arr => arr.sort((a,b) => b.score - a.score || a.name.localeCompare(b.name)));
+    return themes;
+  };
 
   const selectedCount = selectedPCodes.length;
   const summary = `<div class="practice-summary" id="practice-summary">
     <span class="psum-num" id="psum-num">${selectedCount}</span> practice${selectedCount !== 1 ? 's' : ''} selected
   </div>`;
 
-  const themeHtml = Object.entries(themes).map(([theme, practices]) => {
+  const renderThemes = themes => Object.entries(themes).map(([theme, practices]) => {
     const chainLabel = THEME_TO_CHAIN[theme];
     const cards = practices.map(p => {
       const isSelected = selectedPCodes.includes(p.p_code);
@@ -2100,6 +2176,12 @@ function renderPracticeRecommendations() {
         ${guidanceHtml}
       </div>`;
     }).join('');
+  const themeHtml = renderThemes(groupByTheme(eligible));
+  const hiddenHtml = hiddenByPrescreen.length ? `<details class="hidden-practices">
+      <summary>${hiddenByPrescreen.length} practice${hiddenByPrescreen.length !== 1 ? 's' : ''} hidden by your pre-screen answers — show</summary>
+      <p class="block-desc">These practices were hidden because of your Block 2.0 answers. You can still select them.</p>
+      ${renderThemes(groupByTheme(hiddenByPrescreen))}
+    </details>` : '';
     return `<div class="theme-group">
       <div class="theme-header">
         <h3 class="theme-title">${esc(theme)}</h3>
@@ -2112,7 +2194,7 @@ function renderPracticeRecommendations() {
   return block('b21', 'Block 2.1 — Practice Recommendations', `
     ${summary}
     <p class="block-desc">Practices are filtered by your landscape context and scored by relevance to your pressures, challenges, and ecosystem services. Select all practices you are implementing or plan to implement.</p>
-    <div id="theme-groups">${themeHtml || '<p class="empty-state">No practices match the current landscape context. Complete Step 1 to see recommendations.</p>'}</div>`,
+    <div id="theme-groups">${themeHtml || '<p class="empty-state">No practices match the current landscape context. Complete Step 1 to see recommendations.</p>'}${hiddenHtml}</div>`,
     { subtitle: `${eligible.length} eligible practices grouped by theme` });
 }
 
@@ -2148,10 +2230,8 @@ function initPracticeSelectEvents() {
       if (!practice) return;
       const step2 = window.assessment.step2;
       const scoreObj = scorePractice(practice, window.assessment.step1);
-      const tier  = practice.prescreen_question
-        ? (['open','open_conditionally'].includes(step2.prescreen[`q${practice.prescreen_question.slice(1)}_${['','trees','livestock','set_aside','inputs'][parseInt(practice.prescreen_question.slice(1))]}`])
-          ? 'transformative' : 'standard')
-        : 'standard';
+      const t = prescreenTier(practice, step2.prescreen, window.assessment.step1);
+      const tier = t === 'hidden' ? 'transformative' : t;
       if (cb.checked) {
         if (!step2.selected_practices.find(p => p.p_code === pcode)) {
           step2.selected_practices.push({ p_code: pcode, name: practice.name, theme: practice.theme, tier, score: scoreObj.total });
