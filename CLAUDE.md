@@ -2,6 +2,8 @@
 
 **Land Health Monitoring Platform · IUCN NBS Hub**  
 
+> **Status December 2026 — read first.** `data/*.json` are ahead of the Excel workbooks in `raw/` and on SharePoint, and `export/convert.py` can no longer rebuild several fields the site uses. Do **not** run `convert.py` and do not overwrite `data/*.json` from Excel. What must be back-ported, and why: [`docs/excel_backport.md`].
+
 ---
 
 ## What this repository is
@@ -950,7 +952,7 @@ Fixture files for these assessments are in `data/test_fixtures/` as pre-filled `
 
 ### Updating a knowledge base file
 
-All three Excel workbooks are the canonical source of truth. Always edit the Excel, then re-export to JSON. Never edit the JSON files directly.
+All three Excel workbooks are the canonical source of truth. Always edit the Excel, then re-export to JSON. Never edit the JSON files directly. **Not true since December 2026:** the JSON files are ahead of the Excel and `convert.py` is out of date; see `docs/excel_backport.md` before any data change.
 
 ### Code style
 
