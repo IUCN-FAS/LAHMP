@@ -1065,6 +1065,26 @@ function tooltipHtml(text) {
   return `<span class="tooltip-wrap" tabindex="0"><span class="tooltip-icon" aria-hidden="true">ⓘ</span><span class="tooltip-box" role="tooltip">${esc(text)}</span></span>`;
 }
 
+// Places a tooltip box above its icon (or below if there is no room), clamped to
+// the window, using viewport coordinates (the box is position: fixed).
+function positionTooltip(wrap) {
+  const box  = wrap.querySelector('.tooltip-box');
+  const icon = wrap.querySelector('.tooltip-icon') || wrap;
+  if (!box) return;
+  const r = icon.getBoundingClientRect();
+  const margin = 8, gap = 8;
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  const w = box.offsetWidth, h = box.offsetHeight;
+  const cx = r.left + r.width / 2;
+  const left = Math.max(margin, Math.min(cx - w / 2, vw - w - margin));
+  let top = r.top - h - gap, below = false;
+  if (top < margin && r.bottom + gap + h <= vh - margin) { top = r.bottom + gap; below = true; }
+  box.style.left = left + 'px';
+  box.style.top  = Math.max(margin, top) + 'px';
+  box.style.setProperty('--tt-arrow-x', Math.max(12, Math.min(cx - left, w - 12)) + 'px');
+  box.classList.toggle('is-below', below);
+}
+
 // Returns a DOM element — for imperative use (spec requirement).
 function createTooltip(text) {
   const wrap = document.createElement('span');
@@ -3115,6 +3135,22 @@ async function init() {
     }
   });
 
+  // Tooltip placement: fixed to the viewport, kept inside the window
+  document.addEventListener('mouseover', e => {
+    const wrap = e.target.closest?.('.tooltip-wrap');
+    if (wrap) positionTooltip(wrap);
+  });
+  document.addEventListener('focusin', e => {
+    const wrap = e.target.closest?.('.tooltip-wrap');
+    if (wrap) positionTooltip(wrap);
+  });
+  // Any scroll (window or an inner scrolling panel): keep visible tooltips on their icon
+  const repositionVisibleTooltips = () => document
+    .querySelectorAll('.tooltip-wrap:hover, .tooltip-wrap:focus-within, .tooltip-wrap.is-open')
+    .forEach(positionTooltip);
+  window.addEventListener('scroll', repositionVisibleTooltips, { passive: true, capture: true });
+  window.addEventListener('resize', repositionVisibleTooltips, { passive: true });
+
   // Tooltip tap-toggle (mobile) and global close
   document.addEventListener('click', e => {
     const icon = e.target.closest('.tooltip-icon');
@@ -3123,7 +3159,7 @@ async function init() {
       const wrap = icon.closest('.tooltip-wrap');
       const wasOpen = wrap?.classList.contains('is-open');
       document.querySelectorAll('.tooltip-wrap.is-open').forEach(el => el.classList.remove('is-open'));
-      if (wrap && !wasOpen) wrap.classList.add('is-open');
+      if (wrap && !wasOpen) { positionTooltip(wrap); wrap.classList.add('is-open'); }
       return;
     }
     document.querySelectorAll('.tooltip-wrap.is-open').forEach(el => el.classList.remove('is-open'));

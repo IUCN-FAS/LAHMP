@@ -541,10 +541,11 @@ textarea { resize: vertical; min-height: 80px; }
 .tooltip-wrap.is-open .tooltip-icon { background: var(--navy); color: var(--white); }
 
 .tooltip-box {
-  position: absolute;
-  bottom: calc(100% + 8px);
-  left: 50%;
-  transform: translateX(-50%);
+  /* Positioned by positionTooltip() in wizard.js, relative to the viewport, so that
+     cards with overflow:hidden and the window edge never clip it. */
+  position: fixed;
+  top: 0;
+  left: 0;
   background: var(--white);
   border: 1px solid var(--navy);
   border-radius: var(--radius);
@@ -565,14 +566,19 @@ textarea { resize: vertical; min-height: 80px; }
   text-align: left;
   font-family: var(--font-sans);
 }
-/* downward-pointing triangle */
+/* triangle pointing at the icon; --tt-arrow-x is set by positionTooltip() */
 .tooltip-box::after {
   content: '';
   position: absolute;
-  top: 100%; left: 50%;
+  top: 100%; left: var(--tt-arrow-x, 50%);
   transform: translateX(-50%);
   border: 6px solid transparent;
   border-top-color: var(--navy);
+}
+.tooltip-box.is-below::after {
+  top: auto; bottom: 100%;
+  border-top-color: transparent;
+  border-bottom-color: var(--navy);
 }
 
 .tooltip-wrap:hover .tooltip-box,
