@@ -995,7 +995,7 @@ function renderTagPickerHtml(id, selectedArr, placeholder) {
     <div class="tp-tags" id="${esc(id)}-tp-tags">${tags}</div>
     <div class="tp-control">
       <input type="text" class="tp-input" id="${esc(id)}-tp-input"
-        placeholder="${esc(placeholder)}" autocomplete="off" spellcheck="false">
+        placeholder="${esc(placeholder)}" aria-label="${esc(placeholder)}" autocomplete="off" spellcheck="false">
       <ul class="tp-dropdown is-hidden" id="${esc(id)}-tp-dropdown" role="listbox"></ul>
     </div>
   </div>`;
@@ -1077,7 +1077,10 @@ function initTagPicker({ id, items, getSelected, onAdd, onRemove, showAllIfEmpty
 
   input.addEventListener('focus',   () => open(input.value));
   input.addEventListener('input',   () => open(input.value));
-  input.addEventListener('blur',    () => setTimeout(close, 200));
+  // Close only when focus has left both the field and its list (keyboard users move into the list)
+  const focusInside = () => document.activeElement === input || dropdown.contains(document.activeElement);
+  input.addEventListener('blur',    () => setTimeout(() => { if (!focusInside()) close(); }, 200));
+  dropdown.addEventListener('focusout', () => setTimeout(() => { if (!focusInside()) close(); }, 200));
   input.addEventListener('keydown', e => {
     if (e.key === 'Escape')    { close(); input.blur(); }
     if (e.key === 'Enter')     { e.preventDefault(); }
@@ -1588,6 +1591,7 @@ function renderBlock4() {
                id="pressure-28-text"
                data-pressure-id="28"
                placeholder="Describe the pressure briefly…"
+               aria-label="Describe the other pressure"
                value="${esc(otherText)}">
       </div>`;
     }
@@ -2307,7 +2311,7 @@ function renderCapacityQuestions() {
         <span class="team-type-code">${esc(type)}</span>
         <span class="team-type-label">${esc(label)}</span>
       </label>
-      <input type="number" class="team-count" data-type="${esc(type)}" value="${active ? count : ''}" min="1" placeholder="Count" ${active ? '' : 'disabled'}>
+      <input type="number" class="team-count" data-type="${esc(type)}" value="${active ? count : ''}" min="1" placeholder="Count" aria-label="Number of people: ${esc(label)}" ${active ? '' : 'disabled'}>
     </div>`;
   }).join('');
 
